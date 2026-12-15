@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumik · Identidad visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--night-900); background: var(--cream); }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.05; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
+
+  /* Portada */
+  .hero { background: radial-gradient(120% 90% at 70% 110%, #3a2f7a 0%, var(--night-900) 55%, var(--night-950) 100%); color: #fff; padding: var(--space-12) 0 72px; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: var(--space-8); }
+  .wordmark { font-family: var(--font-display); font-weight: 800; font-size: clamp(72px, 11vw, 136px); letter-spacing: -0.02em; line-height: .9; }
+  .wordmark .i { position: relative; }
+  .wordmark .i::after { content: ""; position: absolute; left: 50%; top: .26em; width: .19em; height: .19em; translate: -50% 0; border-radius: 50%; background: var(--glow-400); box-shadow: 0 0 .25em .08em rgba(255, 201, 60, .75); }
+  .slogan { font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; color: var(--night-200); margin: var(--space-4) 0 var(--space-8); max-width: 22ch; }
+  .slogan b { color: var(--glow-400); }
+  .hero img { width: min(380px, 100%); justify-self: center; filter: drop-shadow(0 12px 32px rgba(255, 201, 60, .25)); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-2deg); } }
+  .path { position: absolute; left: 0; width: 100%; bottom: -2px; height: 48px; }
+  @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } }
+
+  /* Botones */
+  .btn { font: 800 18px/1 var(--font-body); border: 0; border-radius: var(--radius-md); padding: 16px 28px; cursor: pointer; transition: transform var(--dur-fast), box-shadow var(--dur-fast); }
+  .btn:active { transform: translateY(var(--press-depth)); box-shadow: 0 0 0 transparent; }
+  .btn-glow { background: var(--glow-400); color: var(--night-950); box-shadow: 0 var(--press-depth) 0 var(--glow-600); }
+  .btn-night { background: var(--night-700); color: #fff; box-shadow: 0 var(--press-depth) 0 var(--night-950); }
+  .btn-ghost { background: var(--paper); color: var(--night-700); box-shadow: 0 var(--press-depth) 0 var(--night-200), inset 0 0 0 2px var(--night-200); }
+  .btn-ok { background: var(--ok-500); color: #fff; box-shadow: 0 var(--press-depth) 0 var(--ok-700); }
+
+  section.block { padding: 64px 0 0; }
+  .eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--night-500); margin-bottom: var(--space-2); }
+  section.block h2 { font-size: 40px; margin-bottom: var(--space-6); }
+
+  /* Colores */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-4); }
+  .sw { border-radius: var(--radius-md); overflow: hidden; background: var(--paper); box-shadow: 0 0 0 2px var(--night-100); }
+  .sw div { height: 76px; }
+  .sw p { margin: 0; padding: 10px 12px; font-size: 13px; font-weight: 700; }
+  .sw small { display: block; font-weight: 500; color: var(--night-500); }
+
+  /* Tipografía */
+  .type { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .type .card { padding: var(--space-6); }
+  .t-xl { font-family: var(--font-display); font-weight: 800; font-size: 56px; }
+  .t-body { font-size: 20px; line-height: 1.5; }
+
+  .card { background: var(--paper); border-radius: var(--radius-lg); box-shadow: 0 0 0 2px var(--night-100), 0 6px 0 var(--night-100); }
+
+  /* Pantallas */
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: var(--space-12); justify-content: center; padding-bottom: 80px; }
+  .phone { background: var(--cream); border-radius: 40px; box-shadow: 0 0 0 10px var(--night-900), 0 30px 60px rgba(27, 31, 75, .25); padding: 22px 18px 26px; min-height: 680px; display: flex; flex-direction: column; gap: var(--space-4); }
+  .phone-cap { text-align: center; font-weight: 700; color: var(--night-500); margin-top: var(--space-6); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; padding: 8px 12px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: 0 0 0 2px var(--night-100); }
+  .chip.streak { color: #c97a00; }
+  .hello { display: flex; gap: var(--space-3); align-items: center; }
+  .hello img { width: 64px; }
+  .bubble { background: var(--paper); border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-weight: 700; box-shadow: 0 0 0 2px var(--night-100); }
+  .subject { border-radius: var(--radius-lg); padding: 18px; color: #fff; position: relative; overflow: hidden; }
+  .subject h3 { font-size: 26px; }
+  .subject p { margin: 4px 0 14px; font-weight: 700; opacity: .9; }
+  .subject .bar { height: 12px; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; }
+  .subject .bar i { display: block; height: 100%; background: #fff; border-radius: 99px; }
+  .subject .play { position: absolute; right: 16px; top: 16px; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--night-900); font-size: 18px; display: grid; place-items: center; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .math { background: var(--subject-blue); box-shadow: 0 var(--press-depth) 0 #3560d6; }
+  .lang { background: var(--subject-coral); box-shadow: 0 var(--press-depth) 0 #d95c3d; }
+  .hist { background: var(--subject-purple); box-shadow: 0 var(--press-depth) 0 #7a4fd6; }
+  .task { display: flex; gap: var(--space-3); align-items: center; background: var(--paper); border-radius: var(--radius-md); padding: 12px 14px; box-shadow: 0 0 0 2px var(--night-100); font-weight: 700; }
+  .task .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--subject-coral); flex: none; }
+  .task small { margin-left: auto; color: var(--oops-700); font-weight: 800; }
+
+  .lesson-top { display: flex; align-items: center; gap: var(--space-3); }
+  .lesson-top .x { font-size: 26px; color: var(--night-500); font-weight: 800; }
+  .lesson-top .bar { flex: 1; height: 16px; background: var(--night-100); border-radius: 99px; overflow: hidden; }
+  .lesson-top .bar i { display: block; height: 100%; width: 62%; background: var(--glow-400); border-radius: 99px; box-shadow: inset 0 -4px 0 rgba(229, 154, 0, .35); }
+  .kind { font-weight: 800; color: var(--subject-blue); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .q { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; }
+  .opts { display: grid; gap: var(--space-3); }
+  .opt { display: flex; align-items: center; gap: var(--space-3); background: var(--paper); border-radius: var(--radius-md); padding: 16px; font-weight: 800; font-size: 20px; box-shadow: 0 0 0 2px var(--night-100), 0 4px 0 var(--night-100); }
+  .opt span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; font-size: 14px; box-shadow: 0 0 0 2px var(--night-100); color: var(--night-500); }
+  .opt.ok { background: var(--ok-100); box-shadow: 0 0 0 2px var(--ok-500), 0 4px 0 var(--ok-500); color: var(--ok-700); }
+  .opt.ok span { background: var(--ok-500); color: #fff; box-shadow: none; }
+  .feedback { margin-top: auto; background: var(--ok-100); border-radius: var(--radius-lg); padding: 16px; display: grid; gap: var(--space-3); }
+  .feedback strong { font-family: var(--font-display); font-size: 26px; color: var(--ok-700); }
+  .feedback .row { display: flex; align-items: center; justify-content: space-between; font-weight: 800; color: var(--ok-700); }
+
+  @media (max-width: 760px) {
+    .hero .wrap, .type, .screens { grid-template-columns: 1fr; }
+    .hero img { width: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="wordmark" aria-label="Lumik">lum<span class="i">ı</span>k</div>
+      <p class="slogan">Iluminamos el camino <b>para aprender.</b></p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap">
+        <button class="btn btn-glow">Empezar a jugar</button>
+        <button class="btn btn-ghost">Soy profesor</button>
+      </div>
+    </div>
+    <img src="lumi.svg" alt="Lumi, la luciérnaga de Lumik">
+  </div>
+  <svg class="path" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 L0 30 Q300 0 600 24 T1200 18 L1200 48 Z" fill="#fff9ec"/></svg>
+</header>
+
+<main class="wrap">
+  <section class="block">
+    <div class="eyebrow">Colores</div>
+    <h2>Noche y luz</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:var(--night-900)"></div><p>Noche<small>#1B1F4B · texto</small></p></div>
+      <div class="sw"><div style="background:var(--night-700)"></div><p>Noche media<small>#2E3580</small></p></div>
+      <div class="sw"><div style="background:var(--glow-400)"></div><p>Luz<small>#FFC93C · acción</small></p></div>
+      <div class="sw"><div style="background:var(--cream)"></div><p>Crema<small>#FFF9EC · fondo</small></p></div>
+      <div class="sw"><div style="background:var(--ok-500)"></div><p>Bien<small>#2FBF71</small></p></div>
+      <div class="sw"><div style="background:var(--oops-500)"></div><p>Casi<small>#FF6B5E</small></p></div>
+    </div>
+    <p style="font-weight:700; color:var(--night-500); margin:28px 0 12px">Colores de materia (el profesor elige uno)</p>
+    <div class="swatches">
+      <div class="sw"><div style="background:var(--subject-blue)"></div><p>Azul</p></div>
+      <div class="sw"><div style="background:var(--subject-coral)"></div><p>Coral</p></div>
+      <div class="sw"><div style="background:var(--subject-purple)"></div><p>Morado</p></div>
+      <div class="sw"><div style="background:var(--subject-green)"></div><p>Verde</p></div>
+      <div class="sw"><div style="background:var(--subject-pink)"></div><p>Rosado</p></div>
+      <div class="sw"><div style="background:var(--subject-teal)"></div><p>Turquesa</p></div>
+      <div class="sw"><div style="background:var(--subject-orange)"></div><p>Naranja</p></div>
+      <div class="sw"><div style="background:var(--subject-lime)"></div><p>Lima</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">Letras y botones</div>
+    <h2>Redondas, grandes y claras</h2>
+    <div class="type">
+      <div class="card"><div class="t-xl">Baloo 2</div><p class="t-body" style="margin:8px 0 0">Para títulos, preguntas y celebraciones. Redonda y amistosa.</p></div>
+      <div class="card"><div class="t-xl" style="font-family:var(--font-body)">Nunito</div><p class="t-body" style="margin:8px 0 0">Para leer: instrucciones, contenido y respuestas. Muy legible desde 1° básico.</p></div>
+    </div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:28px">
+      <button class="btn btn-glow">Comprobar</button>
+      <button class="btn btn-ok">Continuar</button>
+      <button class="btn btn-night">Crear materia</button>
+      <button class="btn btn-ghost">Saltar</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">En uso</div>
+    <h2>Así se ve para el alumno</h2>
+    <div class="screens">
+      <div>
+        <div class="phone">
+          <div class="top">
+            <span class="chip streak">🔥 5 días</span>
+            <span class="chip">✨ 340 XP</span>
+          </div>
+          <div class="hello">
+            <img src="lumi.svg" alt="">
+            <div class="bubble">¡Hola, Sofía! Hoy toca Fracciones. ¿Vamos?</div>
+          </div>
+          <div class="subject math">
+            <div class="play" aria-hidden="true">▶</div>
+            <h3>Matemáticas</h3><p>Unidad 3 · Fracciones</p>
+            <div class="bar"><i style="width:62%"></i></div>
+          </div>
+          <div class="subject lang">
+            <div class="play" aria-hidden="true">▶</div>
+            <h3>Lenguaje</h3><p>Unidad 2 · Sustantivos</p>
+            <div class="bar"><i style="width:30%"></i></div>
+          </div>
+          <div class="subject hist">
+            <div class="play" aria-hidden="true">▶</div>
+            <h3>Historia</h3><p>Unidad 1 · Pueblos originarios</p>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+          <div class="task"><span class="dot"></span>Escribir un cuento corto<small>Mañana</small></div>
+        </div>
+        <p class="phone-cap">Inicio del alumno</p>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div class="lesson-top"><span class="x" aria-label="Salir">×</span><div class="bar"><i></i></div></div>
+          <div class="kind">Elige la respuesta</div>
+          <div class="q">¿Cuál fracción es mayor?</div>
+          <div class="opts">
+            <div class="opt"><span>1</span>1/4</div>
+            <div class="opt ok"><span>2</span>3/4</div>
+            <div class="opt"><span>3</span>2/4</div>
+          </div>
+          <div class="feedback">
+            <div class="row"><strong>¡Muy bien!</strong><span>+10 XP</span></div>
+            <button class="btn btn-ok" style="width:100%">Continuar</button>
+          </div>
+        </div>
+        <p class="phone-cap">Lección: respuesta correcta</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
