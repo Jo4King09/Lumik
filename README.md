@@ -8,6 +8,7 @@ Lumik es un aula virtual con juegos. Cada profesor crea su materia (por ejemplo,
 
 - [Cómo trabajamos](docs/WORKFLOW.md): ramas, pull requests, revisiones y publicación.
 - [Hoja de ruta](docs/ROADMAP.md): las etapas del proyecto.
+- [Primera versión](docs/PRIMERA_VERSION.md): qué hace Lumik en su primera versión.
 
 ## Tecnologías
 
