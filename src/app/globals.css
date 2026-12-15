@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Tokens de Lumik (ver DESIGN.md y design/tokens.css) */
+@theme {
+  --color-night-950: #12153a;
+  --color-night-900: #1b1f4b;
+  --color-night-700: #2e3580;
+  --color-night-500: #5a62b8;
+  --color-night-200: #c9ccef;
+  --color-night-100: #e7e8fa;
+
+  --color-glow-300: #ffe08a;
+  --color-glow-400: #ffc93c;
+  --color-glow-600: #e59a00;
+
+  --color-cream: #fff9ec;
+  --color-paper: #ffffff;
+
+  --color-ok-500: #2fbf71;
+  --color-ok-700: #1f9356;
+  --color-oops-500: #ff6b5e;
+  --color-oops-700: #d6483c;
+
+  --color-subject-blue: #4c7dff;
+  --color-subject-coral: #ff7a59;
+  --color-subject-purple: #9b6bff;
+  --color-subject-green: #22b07d;
+  --color-subject-pink: #ff5fa2;
+  --color-subject-teal: #14a8c4;
+  --color-subject-orange: #ff9f1c;
+  --color-subject-lime: #7cc242;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+
+  --shadow-halo-sm: 0 0 0 3px rgb(255 201 60 / 0.22), 0 4px 14px rgb(255 201 60 / 0.3);
+  --shadow-halo-lg: 0 0 0 6px rgb(255 201 60 / 0.16), 0 10px 40px rgb(255 201 60 / 0.45);
+  --shadow-rim: inset 0 0 0 1.5px rgb(201 204 239 / 0.22);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift: drift 6s var(--ease-soft) infinite;
+  @keyframes drift {
+    50% { transform: translate(-8px, -12px) rotate(-3deg); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-night-900 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Cielo nocturno con estrellas: el espacio del alumno */
+@utility bg-sky {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 62%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 12%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 44%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 78%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 86%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 36%, #fff4 50%, transparent 51%),
+    radial-gradient(120% 80% at 70% 0%, #2a2f6e 0%, #1b1f4b 45%, #12153a 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
