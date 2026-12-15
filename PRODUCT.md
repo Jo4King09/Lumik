@@ -22,4 +22,4 @@ Que armar una clase es rápido y ordenado. Su panel es claro y tranquilo, con la
 4. **Crece con el alumno**: en básica, más mascota y más color; en media, más sobrio, sin verse infantil.
 
 ## Tono de voz
-Cercano, de tú, español de Chile neutro (sin modismos fuertes). Frases cortas. Celebra en grande ("¡Lo lograste!"), corrige en suave ("Casi. La respuesta era…").
+Cercano, de tú, español de Chile neutro (sin modismos fuertes). Frases cortas. Celebra con luz ("¡Encendiste una estrella!"), corrige en suave ("Casi. La respuesta era…").
