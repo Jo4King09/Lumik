@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumik · Identidad visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--night-900); background: var(--cream); }
+  h1, h2, h3, .display { font-family: var(--font-display); margin: 0; line-height: 1; letter-spacing: -0.02em; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* Cielo con estrellas: patrón reutilizable */
+  .sky { background: radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 32% 62%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 58% 12%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 76% 44%, #fff5 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 78%, #fff6 50%, transparent 51%), radial-gradient(1px 1px at 22% 86%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 46% 36%, #fff4 50%, transparent 51%), var(--sky); color: #fff; }
+
+  /* Logo */
+  .logo { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; line-height: .85; display: inline-flex; align-items: baseline; }
+  .logo .i { position: relative; display: inline-block; }
+  .logo .i::before { content: ""; position: absolute; left: 50%; top: -.02em; width: .17em; height: .17em; translate: -50% 0; border-radius: 50%; background: var(--glow-300); box-shadow: 0 0 .12em .04em var(--glow-400), 0 0 .5em .12em rgba(255, 201, 60, .55); }
+
+  /* Portada */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 32px; position: relative; }
+  .hero .logo { font-size: clamp(84px, 12vw, 168px); }
+  .slogan { font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; color: var(--night-200); margin: 24px 0 36px; max-width: 24ch; line-height: 1.35; }
+  .slogan em { font-style: normal; color: var(--glow-300); }
+  .hero .lumi { width: min(440px, 100%); justify-self: center; animation: drift 6s var(--ease-soft) infinite; }
+  .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  @keyframes drift { 50% { transform: translate(-8px, -12px) rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  /* Botones: píldoras con halo, sin relieve */
+  .btn { font: 600 17px/1 var(--font-body); border: 0; border-radius: var(--radius-pill); padding: 17px 30px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-base); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-glow { background: var(--glow-400); color: var(--night-950); box-shadow: var(--halo-sm); }
+  .btn-glow:hover { box-shadow: var(--halo-lg); }
+  .btn-line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(201, 204, 239, .45); }
+  .btn-night { background: var(--night-900); color: #fff; }
+  .btn-soft { background: var(--night-100); color: var(--night-700); }
+  .star-ico { width: 14px; height: 14px; }
+
+  /* Secciones */
+  section.block { padding: 88px 0 0; }
+  .eyebrow { font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--night-500); margin-bottom: 12px; }
+  section.block h2 { font-size: 48px; margin-bottom: 14px; }
+  .lead { font-size: 19px; line-height: 1.5; color: var(--night-700); max-width: 60ch; margin: 0 0 32px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+  .sw { border-radius: var(--radius-md); overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--night-100); }
+  .sw div { height: 80px; }
+  .sw p { margin: 0; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .sw small { display: block; font-weight: 400; color: var(--night-500); }
+
+  .type { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .type .card { padding: 28px; }
+  .card { background: var(--paper); border-radius: var(--radius-lg); box-shadow: 0 0 0 1px var(--night-100), 0 12px 30px -18px rgba(27, 31, 75, .25); }
+  .t-xl { font-size: 60px; font-weight: 800; }
+
+  /* Marco de computador */
+  .laptop { border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #0003, 0 40px 80px -30px rgba(18, 21, 58, .55); }
+  .bar-top { background: #e7e8fa; padding: 10px 14px; display: flex; gap: 7px; align-items: center; }
+  .bar-top i { width: 11px; height: 11px; border-radius: 50%; background: #c9ccef; }
+  .bar-top span { margin-left: 14px; background: #fff; border-radius: 99px; padding: 5px 14px; font-size: 12px; color: var(--night-500); }
+  .app { display: grid; grid-template-columns: 220px 1fr 280px; min-height: 620px; }
+  .side { padding: 26px 18px; border-right: 1px solid rgba(201, 204, 239, .12); display: flex; flex-direction: column; gap: 6px; }
+  .side .logo { font-size: 40px; margin: 0 0 26px 10px; }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; color: var(--night-200); font-weight: 500; font-size: 15px; }
+  .nav b { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .nav.on { background: rgba(255, 201, 60, .12); color: var(--glow-300); }
+  .nav.on b { opacity: 1; box-shadow: 0 0 8px var(--glow-400); }
+  .main { padding: 26px 30px; }
+  .units { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .unit { font-size: 13px; padding: 8px 14px; border-radius: 99px; color: var(--night-200); box-shadow: var(--rim); }
+  .unit.on { background: var(--subject-blue); color: #fff; box-shadow: none; }
+  .main h3 { font-size: 34px; }
+  .main .sub { color: var(--night-200); margin: 8px 0 0; font-size: 15px; }
+  .constellation { width: 100%; height: auto; display: block; margin-top: 6px; }
+  .panel { padding: 26px 22px; border-left: 1px solid rgba(201, 204, 239, .12); display: flex; flex-direction: column; gap: 16px; }
+  .tile { border-radius: 20px; padding: 18px; background: rgba(255, 255, 255, .04); box-shadow: var(--rim); }
+  .tile h4 { margin: 0 0 4px; font: 600 13px var(--font-body); color: var(--night-200); text-transform: uppercase; letter-spacing: .1em; }
+  .big { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--glow-300); }
+  .week { display: flex; justify-content: space-between; margin-top: 12px; }
+  .week span { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--night-200); }
+  .week i { width: 16px; height: 16px; border-radius: 50%; box-shadow: var(--rim); }
+  .week i.lit { background: var(--glow-400); box-shadow: 0 0 10px rgba(255, 201, 60, .8); }
+  .task { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 10px 0; border-top: 1px solid rgba(201, 204, 239, .12); }
+  .task:first-of-type { border-top: 0; }
+  .task .tag { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .task small { margin-left: auto; color: var(--glow-300); font-size: 12px; white-space: nowrap; }
+
+  /* Celulares */
+  .phones { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; padding-bottom: 96px; }
+  .phone { width: 340px; height: 700px; border-radius: 44px; padding: 22px 20px 24px; box-shadow: 0 0 0 9px #0d0f2b, 0 40px 70px -24px rgba(18, 21, 58, .6); display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+  .cap { text-align: center; color: var(--night-500); font-size: 14px; margin-top: 22px; }
+  .lesson-top { display: flex; align-items: center; gap: 14px; }
+  .lesson-top .x { color: var(--night-200); font-size: 24px; }
+  .stars { display: flex; gap: 8px; flex: 1; justify-content: center; }
+  .stars svg { width: 20px; height: 20px; }
+  .kind { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--glow-300); font-weight: 600; margin-top: 8px; }
+  .q { font-size: 32px; font-weight: 800; }
+  .opts { display: grid; gap: 12px; margin-top: 4px; }
+  .opt { display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 20px; background: rgba(255, 255, 255, .05); box-shadow: var(--rim); font-size: 20px; font-weight: 500; }
+  .frac { display: flex; gap: 3px; margin-left: auto; }
+  .frac i { width: 14px; height: 22px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(201, 204, 239, .4); }
+  .frac i.f { background: var(--subject-blue); box-shadow: none; }
+  .opt.lit { background: rgba(255, 201, 60, .12); box-shadow: inset 0 0 0 2px var(--glow-400), 0 0 28px rgba(255, 201, 60, .35); color: var(--glow-300); }
+  .opt.lit .frac i.f { background: var(--glow-400); }
+  .feedback { margin-top: auto; border-radius: 26px; padding: 18px; background: linear-gradient(180deg, rgba(255, 201, 60, .16), rgba(255, 201, 60, .06)); box-shadow: inset 0 0 0 1px rgba(255, 201, 60, .35); display: grid; gap: 14px; }
+  .feedback .row { display: flex; align-items: center; gap: 12px; }
+  .feedback img { width: 76px; margin: -12px -6px -12px -8px; }
+  .feedback strong { font-family: var(--font-display); font-size: 24px; color: var(--glow-300); display: block; }
+  .feedback span { font-size: 14px; color: var(--night-200); }
+  .mhead { display: flex; justify-content: space-between; align-items: center; }
+  .mhead .logo { font-size: 32px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; font-size: 13px; box-shadow: var(--rim); color: var(--glow-300); }
+  .greet { display: flex; gap: 6px; align-items: center; }
+  .greet img { width: 96px; margin-left: -10px; }
+  .greet p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--night-200); }
+  .greet b { color: #fff; font-weight: 600; }
+  .subj { border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; background: rgba(255, 255, 255, .05); box-shadow: var(--rim); }
+  .subj .dot { width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; color: #fff; }
+  .subj h3 { font-size: 20px; }
+  .subj p { margin: 4px 0 0; font-size: 13px; color: var(--night-200); }
+  .subj .mini { margin-left: auto; display: flex; gap: 4px; }
+  .subj .mini i { width: 7px; height: 7px; border-radius: 50%; box-shadow: var(--rim); }
+  .subj .mini i.lit { background: var(--glow-400); box-shadow: 0 0 6px var(--glow-400); }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .type { grid-template-columns: 1fr; }
+    .hero .lumi { width: 240px; }
+    .app { grid-template-columns: 1fr; }
+    .side, .panel { display: none; }
+    .app { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="-16 -16 32 32"><path d="M0 -15 C1.8 -4.5 4.5 -1.8 15 0 C4.5 1.8 1.8 4.5 0 15 C-1.8 4.5 -4.5 1.8 -15 0 C-4.5 -1.8 -1.8 -4.5 0 -15Z"/></symbol>
+</svg>
+
+<header class="hero sky">
+  <svg class="trail" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 560 C240 520 360 600 560 520 S 880 300 1060 330" fill="none" stroke="#ffc93c" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="logo" aria-label="Lumik">lum<span class="i">ı</span>k</div>
+      <p class="slogan">Iluminamos el camino <em>para aprender.</em></p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <button class="btn btn-glow"><svg class="star-ico" fill="currentColor"><use href="#star"/></svg>Empezar</button>
+        <button class="btn btn-line">Soy profesor</button>
+      </div>
+    </div>
+    <img class="lumi" src="lumi.svg" alt="Lumi, la luciérnaga de Lumik">
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="block">
+      <div class="eyebrow">La idea</div>
+      <h2>Cada unidad es una constelación</h2>
+      <p class="lead">Aprender en Lumik es encender estrellas. Cada lección que el alumno completa ilumina una estrella, y al terminar la unidad aparece su constelación completa. Lumi, la luciérnaga, va dejando un camino de luz.</p>
+    </section>
+
+    <section class="block" style="padding-top:24px">
+      <div class="laptop">
+        <div class="bar-top"><i></i><i></i><i></i><span>lumik.cl/curso/7b-matematicas</span></div>
+        <div class="app sky">
+          <aside class="side">
+            <div class="logo">lum<span class="i">ı</span>k</div>
+            <div class="nav on"><b></b>Mi cielo</div>
+            <div class="nav"><b></b>Mis cursos</div>
+            <div class="nav"><b></b>Tareas</div>
+            <div class="nav"><b></b>Logros</div>
+            <div class="nav" style="margin-top:auto"><b></b>Sofía · 7°B</div>
+          </aside>
+
+          <div class="main">
+            <div class="units">
+              <span class="unit">✓ Números enteros</span>
+              <span class="unit">✓ Potencias</span>
+              <span class="unit on">Fracciones</span>
+              <span class="unit">Geometría</span>
+            </div>
+            <h3>Fracciones</h3>
+            <p class="sub">Matemáticas · 3 de 6 estrellas encendidas</p>
+
+            <svg class="constellation" viewBox="0 70 640 360" aria-label="Constelación de la unidad Fracciones">
+              <defs>
+                <radialGradient id="sg"><stop offset="0" stop-color="#ffc93c" stop-opacity=".55"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g stroke="#ffc93c" stroke-width="2.5" stroke-linecap="round" opacity=".8">
+                <line x1="70" y1="350" x2="175" y2="262"/>
+                <line x1="175" y1="262" x2="300" y2="300"/>
+                <line x1="300" y1="300" x2="372" y2="180"/>
+              </g>
+              <g stroke="#c9ccef" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+                <line x1="372" y1="180" x2="500" y2="112"/>
+                <line x1="500" y1="112" x2="575" y2="250"/>
+                <line x1="575" y1="250" x2="372" y2="180"/>
+              </g>
+              <g fill="#ffe08a">
+                <circle cx="70" cy="350" r="30" fill="url(#sg)"/><use href="#star" x="54" y="334" width="32" height="32"/>
+                <circle cx="175" cy="262" r="30" fill="url(#sg)"/><use href="#star" x="159" y="246" width="32" height="32"/>
+                <circle cx="300" cy="300" r="30" fill="url(#sg)"/><use href="#star" x="284" y="284" width="32" height="32"/>
+              </g>
+              <circle cx="372" cy="180" r="54" fill="url(#sg)"/>
+              <circle cx="372" cy="180" r="34" fill="none" stroke="#ffc93c" stroke-opacity=".6" stroke-width="2"/>
+              <use href="#star" x="350" y="158" width="44" height="44" fill="#fff9ec"/>
+              <g fill="none" stroke="#c9ccef" stroke-opacity=".5" stroke-width="1.5">
+                <use href="#star" x="486" y="98" width="28" height="28"/>
+                <use href="#star" x="561" y="236" width="28" height="28"/>
+              </g>
+              <g font-family="Lexend, sans-serif" font-size="13" fill="#c9ccef">
+                <text x="70" y="398" text-anchor="middle">¿Qué es una fracción?</text>
+                <text x="175" y="232" text-anchor="middle">Partes de un todo</text>
+                <text x="300" y="346" text-anchor="middle">Fracciones en la recta</text>
+              </g>
+              <foreignObject x="398" y="290" width="230" height="140">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="background:#fff9ec; color:#1b1f4b; border-radius:20px; padding:14px 16px; font-family:Lexend, sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.35)">
+                  <div style="font-size:12px; color:#5a62b8">Lección 4 · 8 preguntas</div>
+                  <div style="font-family:'Bricolage Grotesque'; font-weight:800; font-size:20px; margin:4px 0 10px">Comparar fracciones</div>
+                  <div style="display:inline-block; background:#ffc93c; border-radius:99px; padding:8px 16px; font-weight:600; font-size:14px">Encender ✦</div>
+                </div>
+              </foreignObject>
+              <image href="lumi.svg" x="214" y="82" width="150" height="137"/>
+            </svg>
+          </div>
+
+          <aside class="panel">
+            <div class="tile">
+              <h4>Noches encendidas</h4>
+              <div class="big">6</div>
+              <div class="week">
+                <span><i class="lit"></i>L</span><span><i class="lit"></i>M</span><span><i class="lit"></i>M</span><span><i class="lit"></i>J</span><span><i class="lit"></i>V</span><span><i class="lit"></i>S</span><span><i></i>D</span>
+              </div>
+            </div>
+            <div class="tile">
+              <h4>Tu luz</h4>
+              <div class="big">✦ 34</div>
+              <div style="font-size:13px; color:var(--night-200); margin-top:6px">estrellas encendidas este año</div>
+            </div>
+            <div class="tile">
+              <h4>Tareas</h4>
+              <div class="task"><span class="tag" style="background:var(--subject-coral)"></span>Cuento corto<small>Mañana</small></div>
+              <div class="task"><span class="tag" style="background:var(--subject-purple)"></span>Mapa de pueblos<small>Viernes</small></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="cap">Computador · el cielo del alumno con la unidad actual</p>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">En el celular</div>
+      <h2>La misma luz en el bolsillo</h2>
+      <p class="lead">En el celular, el cielo se ordena en una lista de materias y cada lección ocupa toda la pantalla. El progreso de la lección son estrellas que se encienden, no una barra.</p>
+      <div class="phones">
+        <div>
+          <div class="phone sky">
+            <div class="mhead"><div class="logo">lum<span class="i">ı</span>k</div><span class="pill">● 6 noches</span></div>
+            <div class="greet"><img src="lumi.svg" alt=""><p><b>¡Hola, Sofía!</b><br>Te falta 1 estrella para tu racha de hoy.</p></div>
+            <div class="subj"><span class="dot" style="background:var(--subject-blue)">M</span><div><h3>Matemáticas</h3><p>Fracciones</p></div><div class="mini"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i></div></div>
+            <div class="subj"><span class="dot" style="background:var(--subject-coral)">L</span><div><h3>Lenguaje</h3><p>Sustantivos</p></div><div class="mini"><i class="lit"></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="subj"><span class="dot" style="background:var(--subject-purple)">H</span><div><h3>Historia</h3><p>Pueblos originarios</p></div><div class="mini"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></div></div>
+            <button class="btn btn-glow" style="margin-top:auto; justify-content:center"><svg class="star-ico" fill="currentColor"><use href="#star"/></svg>Seguir con Fracciones</button>
+          </div>
+          <p class="cap">Inicio del alumno</p>
+        </div>
+
+        <div>
+          <div class="phone sky">
+            <div class="lesson-top">
+              <span class="x" aria-label="Salir">×</span>
+              <div class="stars" aria-label="Pregunta 4 de 8">
+                <svg fill="#ffc93c"><use href="#star"/></svg><svg fill="#ffc93c"><use href="#star"/></svg><svg fill="#ffc93c"><use href="#star"/></svg><svg fill="#fff9ec" style="filter:drop-shadow(0 0 6px #ffc93c)"><use href="#star"/></svg><svg fill="none" stroke="#c9ccef55" stroke-width="2"><use href="#star"/></svg><svg fill="none" stroke="#c9ccef55" stroke-width="2"><use href="#star"/></svg><svg fill="none" stroke="#c9ccef55" stroke-width="2"><use href="#star"/></svg><svg fill="none" stroke="#c9ccef55" stroke-width="2"><use href="#star"/></svg>
+              </div>
+            </div>
+            <div class="kind">Elige la respuesta</div>
+            <div class="q display">¿Cuál fracción es mayor?</div>
+            <div class="opts">
+              <div class="opt">1/4<span class="frac"><i class="f"></i><i></i><i></i><i></i></span></div>
+              <div class="opt lit">3/4<span class="frac"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
+              <div class="opt">2/4<span class="frac"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+            </div>
+            <div class="feedback">
+              <div class="row"><img src="lumi.svg" alt=""><div><strong>¡Encendiste una estrella!</strong><span>3/4 tiene más partes pintadas.</span></div></div>
+              <button class="btn btn-glow" style="justify-content:center">Seguir</button>
+            </div>
+          </div>
+          <p class="cap">Lección: respuesta correcta</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="eyebrow">Colores</div>
+      <h2>Noche y luz</h2>
+      <p class="lead">El alumno vive en la noche; el profesor trabaja sobre crema y blanco.</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:var(--night-900)"></div><p>Noche<small>#1B1F4B</small></p></div>
+        <div class="sw"><div style="background:var(--night-700)"></div><p>Noche media<small>#2E3580</small></p></div>
+        <div class="sw"><div style="background:var(--night-200)"></div><p>Bruma<small>#C9CCEF</small></p></div>
+        <div class="sw"><div style="background:var(--glow-400)"></div><p>Luz<small>#FFC93C</small></p></div>
+        <div class="sw"><div style="background:var(--glow-300)"></div><p>Luz suave<small>#FFE08A</small></p></div>
+        <div class="sw"><div style="background:var(--cream)"></div><p>Crema<small>#FFF9EC</small></p></div>
+      </div>
+      <p style="font-weight:600; color:var(--night-500); margin:28px 0 12px; font-size:15px">Colores de materia (el profesor elige uno)</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:var(--subject-blue)"></div><p>Azul</p></div>
+        <div class="sw"><div style="background:var(--subject-coral)"></div><p>Coral</p></div>
+        <div class="sw"><div style="background:var(--subject-purple)"></div><p>Morado</p></div>
+        <div class="sw"><div style="background:var(--subject-green)"></div><p>Verde</p></div>
+        <div class="sw"><div style="background:var(--subject-pink)"></div><p>Rosado</p></div>
+        <div class="sw"><div style="background:var(--subject-teal)"></div><p>Turquesa</p></div>
+        <div class="sw"><div style="background:var(--subject-orange)"></div><p>Naranja</p></div>
+        <div class="sw"><div style="background:var(--subject-lime)"></div><p>Lima</p></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-bottom:96px">
+      <div class="eyebrow">Letras y botones</div>
+      <h2>Con carácter y fáciles de leer</h2>
+      <div class="type" style="margin-top:28px">
+        <div class="card"><div class="t-xl display">Bricolage</div><p style="font-size:18px; line-height:1.5; margin:10px 0 0">Para títulos y preguntas. Tiene personalidad propia y se ve bien tanto para un niño de 1° básico como para alguien de 4° medio.</p></div>
+        <div class="card"><div class="t-xl" style="font-weight:500">Lexend</div><p style="font-size:18px; line-height:1.5; margin:10px 0 0">Para leer. Fue diseñada para que leer sea más fácil, pensando también en quienes recién aprenden o tienen dificultades.</p></div>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:28px">
+        <button class="btn btn-glow"><svg class="star-ico" fill="currentColor"><use href="#star"/></svg>Encender</button>
+        <button class="btn btn-night">Crear materia</button>
+        <button class="btn btn-soft">Cancelar</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

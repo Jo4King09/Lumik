@@ -1,0 +1,71 @@
+/* Lumik: tokens de diseño. Fuente de verdad para Tailwind (Etapa 2). */
+:root {
+  /* Noche: el camino oscuro que Lumik ilumina. Texto y fondos profundos. */
+  --night-950: #12153a;
+  --night-900: #1b1f4b;
+  --night-700: #2e3580;
+  --night-500: #5a62b8;
+  --night-200: #c9ccef;
+  --night-100: #e7e8fa;
+
+  /* Luz: color de marca y de la acción principal. */
+  --glow-300: #ffe08a;
+  --glow-400: #ffc93c;
+  --glow-600: #e59a00; /* sombra de botón */
+
+  /* Fondo cálido */
+  --cream: #fff9ec;
+  --paper: #ffffff;
+
+  /* Estados (la respuesta correcta usa Luz; estos son para el panel del profesor) */
+  --ok-500: #2fbf71;
+  --ok-700: #1f9356;
+  --ok-100: #dcf7e8;
+  --oops-500: #ff6b5e;
+  --oops-700: #d6483c;
+  --oops-100: #ffe5e2;
+
+  /* Materias: el profesor elige uno al crear su materia. */
+  --subject-blue: #4c7dff;   /* ej. Matemáticas */
+  --subject-coral: #ff7a59;  /* ej. Lenguaje */
+  --subject-purple: #9b6bff; /* ej. Historia */
+  --subject-green: #22b07d;  /* ej. Ciencias */
+  --subject-pink: #ff5fa2;   /* ej. Inglés */
+  --subject-teal: #14a8c4;   /* ej. Tecnología */
+  --subject-orange: #ff9f1c; /* ej. Educación física */
+  --subject-lime: #7cc242;   /* ej. Artes */
+
+  /* Tipografía */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, sans-serif; /* diseñada para facilitar la lectura */
+
+  /* Forma */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  /* Luz: halos en vez de sombras duras */
+  --halo-sm: 0 0 0 3px rgba(255, 201, 60, .22), 0 4px 14px rgba(255, 201, 60, .30);
+  --halo-lg: 0 0 0 6px rgba(255, 201, 60, .16), 0 10px 40px rgba(255, 201, 60, .45);
+  --rim: inset 0 0 0 1.5px rgba(201, 204, 239, .22); /* borde de luz en superficies noche */
+  --sky: radial-gradient(120% 80% at 70% 0%, #2a2f6e 0%, #1b1f4b 45%, #12153a 100%);
+
+  /* Espacio (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Movimiento */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 260ms;
+  --dur-glow: 1800ms; /* respiración de la luz */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-glow: 0ms; }
+}
