@@ -8,6 +8,8 @@ Que un profesor pueda armar su materia en Lumik y que sus alumnos aprendan con t
 
 ## Quiénes la usan
 
+Alumnos de **6 a 18 años**, de 1° básico a 4° medio. Cada curso indica su nivel (ej. 3° básico). **[propuesta]** El diseño es claro, con textos cortos y botones grandes, para que sirva a los más chicos sin verse infantil para los de media.
+
 - **Profesor**: crea materias y cursos, sube contenido, crea tareas y preguntas, y ve el progreso de sus alumnos.
 - **Alumno**: se une a cursos, ve el contenido, entrega tareas y juega lecciones.
 - Al registrarse, cada persona elige si es profesor o alumno. **[propuesta]** Por ahora no hay cuentas de colegio ni administrador.
@@ -23,7 +25,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
          └─ Preguntas                ← con ellas se arman los juegos
 ```
 
-**[propuesta]** "Curso" es el grupo de alumnos (como 7°B), y los temas se ordenan en **Unidades** dentro del curso. Así los alumnos de un mismo curso son los "compañeros" que más adelante se enfrentarán en el juego multijugador.
+"Curso" es el grupo de alumnos (como 7°B), y los temas se ordenan en **Unidades** dentro del curso. Así los alumnos de un mismo curso son los "compañeros" que más adelante se enfrentarán en el juego multijugador.
 
 ## Lo que hace el profesor
 
@@ -31,7 +33,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 2. **Crear cursos** dentro de la materia. Cada curso tiene un **código de 6 letras** para que los alumnos se unan.
 3. **Crear unidades** dentro del curso y ordenarlas.
 4. **Subir contenido** a una unidad: texto con formato, imágenes, PDF y enlaces de video (YouTube).
-5. **Crear tareas**: título, instrucciones, archivo opcional y fecha de entrega. Revisa las entregas y pone **nota de 1,0 a 7,0** con un comentario. **[propuesta]**
+5. **Crear tareas**: título, instrucciones, archivo opcional y fecha de entrega. Revisa las entregas y pone **nota de 1,0 a 7,0** con un comentario.
 6. **Crear preguntas** para los juegos de una unidad, de 3 tipos:
    - **Elegir la respuesta**: pregunta con 2 a 4 opciones y una correcta.
    - **Completar**: frase con un espacio en blanco y la respuesta correcta.
@@ -72,8 +74,8 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 - Chat o foro del curso.
 - App nativa para iOS o Android.
 
-## Preguntas abiertas para Joaquín
+## Decisiones confirmadas por Joaquín
 
-1. ¿"Curso" es el grupo de alumnos (7°B), como se propone arriba, o un tema dentro de la materia?
-2. ¿Para qué edades es? Cambia el tono de los textos y el diseño.
-3. ¿La nota de 1,0 a 7,0 te sirve, o prefieres otra escala?
+1. "Curso" es el grupo de alumnos (ej. 7°B) y los temas van en unidades.
+2. Edades: 6 a 18 años (1° básico a 4° medio).
+3. Notas de tareas en escala de 1,0 a 7,0.
