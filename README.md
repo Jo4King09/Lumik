@@ -11,12 +11,25 @@ Lumik es un aula virtual con juegos. Cada profesor crea su materia (por ejemplo,
 - [Primera versión](docs/PRIMERA_VERSION.md): qué hace Lumik en su primera versión.
 - [Sistema de diseño](DESIGN.md): colores, letras, mascota y componentes. Vista previa en `design/preview.html`.
 
+## Probarlo en tu computador
+
+Necesitas [Node.js](https://nodejs.org) 22 o superior.
+
+```bash
+git clone https://github.com/Jo4King09/Lumik.git
+cd Lumik
+npm install
+npm run dev
+```
+
+Luego abre http://localhost:3000. Otros comandos: `npm run lint`, `npm run typecheck` y `npm run build`.
+
 ## Tecnologías
 
 | Para qué | Herramienta |
 |---|---|
-| Página web y servidor | Next.js + TypeScript |
-| Diseño | Tailwind CSS |
+| Página web y servidor | Next.js 16 + TypeScript |
+| Diseño | Tailwind CSS 4 (colores y letras en `src/app/globals.css`) |
 | Base de datos, login, archivos y tiempo real | Supabase (Postgres) |
 | Publicación y enlaces de prueba | Vercel |
 | Código, tareas y revisiones | GitHub |
