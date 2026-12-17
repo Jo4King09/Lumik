@@ -13,8 +13,8 @@ Más adelante podemos usar la CLI de Supabase para aplicarlas automáticamente.
 
 ## 3. Configurar el inicio de sesión
 En **Authentication → URL Configuration**:
-- **Site URL**: la dirección de producción de Vercel.
-- **Redirect URLs**: agrega `https://*-lumik1.vercel.app/**` (enlaces de prueba) y `http://localhost:3000/**`.
+- **Site URL**: `https://lumik-eight.vercel.app` (dirección de producción en Vercel).
+- **Redirect URLs**: agrega `https://lumik-eight.vercel.app/**`, `https://*-lumik1.vercel.app/**` (enlaces de prueba) y `http://localhost:3000/**`.
 
 ## 4. Copiar las claves
 En **Project Settings → API Keys** copia:
