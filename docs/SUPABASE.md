@@ -1,0 +1,28 @@
+# Configurar Supabase
+
+## 1. Crear el proyecto
+1. Crea una cuenta en https://supabase.com y un proyecto nuevo llamado `lumik` (región São Paulo).
+2. Guarda la contraseña de la base de datos en un lugar seguro.
+
+## 2. Crear las tablas
+Cada archivo de `supabase/migrations/` se aplica una vez, en orden:
+1. En Supabase abre **SQL Editor** → **New query**.
+2. Pega el contenido del archivo de migración y presiona **Run**.
+
+Más adelante podemos usar la CLI de Supabase para aplicarlas automáticamente.
+
+## 3. Configurar el inicio de sesión
+En **Authentication → URL Configuration**:
+- **Site URL**: la dirección de producción de Vercel.
+- **Redirect URLs**: agrega `https://*-lumik1.vercel.app/**` (enlaces de prueba) y `http://localhost:3000/**`.
+
+## 4. Copiar las claves
+En **Project Settings → API Keys** copia:
+- `NEXT_PUBLIC_SUPABASE_URL`: la URL del proyecto.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: la *publishable key* (empieza con `sb_publishable_`).
+
+Pégalas en:
+- **Vercel** → proyecto lumik → **Settings → Environment Variables** (Production y Preview). Después vuelve a desplegar.
+- Tu computador: copia `.env.example` como `.env.local` y complétalo.
+
+Nunca compartas la *secret key*: no la necesitamos en la app.
