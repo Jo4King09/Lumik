@@ -26,3 +26,6 @@ Pégalas en:
 - Tu computador: copia `.env.example` como `.env.local` y complétalo.
 
 Nunca compartas la *secret key*: no la necesitamos en la app.
+
+## 5. Volver a publicar
+Las variables nuevas solo se aplican a publicaciones nuevas. Basta con un nuevo commit en la rama, o en Vercel: **Deployments → ⋯ → Redeploy** (sin marcar "Use existing Build Cache").
