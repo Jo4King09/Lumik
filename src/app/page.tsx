@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Star } from "@/components/Star";
 
@@ -46,16 +47,19 @@ export default function Home() {
               Iluminamos el camino <span className="text-glow-300">para aprender.</span>
             </p>
             <div className="flex flex-wrap gap-3.5">
-              <a
-                href="#como-funciona"
+              <Link
+                href="/registro"
                 className="inline-flex items-center gap-2.5 rounded-full bg-glow-400 px-7 py-4 font-semibold text-night-950 shadow-halo-sm transition hover:-translate-y-0.5 hover:shadow-halo-lg"
               >
                 <Star className="size-3.5" />
-                Conoce Lumik
-              </a>
-              <span className="inline-flex items-center rounded-full px-7 py-4 font-semibold text-night-200 shadow-rim">
-                Muy pronto para colegios
-              </span>
+                Empezar
+              </Link>
+              <Link
+                href="/ingresar"
+                className="inline-flex items-center rounded-full px-7 py-4 font-semibold text-white shadow-[inset_0_0_0_1.5px_rgb(201_204_239/0.45)] transition hover:-translate-y-0.5"
+              >
+                Ya tengo cuenta
+              </Link>
             </div>
           </div>
           <Image
