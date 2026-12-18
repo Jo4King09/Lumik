@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { signOut } from "@/app/(auth)/actions";
 import { Logo } from "@/components/Logo";
 import { Star } from "@/components/Star";
+import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile, type Profile } from "@/lib/auth";
+import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Inicio · Lumik" };
 
@@ -83,33 +87,55 @@ function StudentHome({ profile }: { profile: Profile }) {
   );
 }
 
-function TeacherHome({ profile }: { profile: Profile }) {
-  return (
-    <main className="flex flex-1 flex-col bg-paper">
-      <header className="border-b border-night-100">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5 md:px-8">
-          <Logo className="text-4xl text-night-900" />
-          <SignOutButton />
-        </div>
-      </header>
-      <section className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 md:px-8">
-        <p className="text-[13px] font-semibold tracking-[0.14em] text-night-500 uppercase">Panel del profesor</p>
-        <h1 className="mt-2 text-4xl font-extrabold md:text-5xl">Hola, {firstName(profile.fullName)}</h1>
+async function TeacherHome({ profile }: { profile: Profile }) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("subjects")
+    .select("id, name, color, courses (count)")
+    .order("created_at");
+  const subjects = data ?? [];
 
-        <div className="mt-10 rounded-[28px] bg-cream p-8 shadow-[0_0_0_1px_var(--color-night-100)] md:p-10">
-          <h2 className="text-2xl font-extrabold">Mis materias</h2>
-          <p className="mt-2 max-w-lg leading-relaxed text-night-700">
-            Aquí aparecerán tus materias, con sus cursos y unidades. Muy pronto podrás crear la primera.
+  return (
+    <TeacherShell>
+      <p className="text-[13px] font-semibold tracking-[0.14em] text-night-500 uppercase">Panel del profesor</p>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-4xl font-extrabold md:text-5xl">Hola, {firstName(profile.fullName)}</h1>
+        <Link
+          href="/materias/nueva"
+          className="rounded-full bg-night-900 px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5"
+        >
+          + Crear materia
+        </Link>
+      </div>
+
+      <h2 className="mt-10 mb-4 text-2xl font-extrabold">Mis materias</h2>
+      {subjects.length === 0 ? (
+        <div className="rounded-[28px] bg-cream p-8 shadow-[0_0_0_1px_var(--color-night-100)] md:p-10">
+          <p className="max-w-lg leading-relaxed text-night-700">
+            Aún no tienes materias. Crea la primera, por ejemplo Matemáticas, y luego agrega tus cursos.
           </p>
-          <button
-            type="button"
-            disabled
-            className="mt-6 rounded-full bg-night-900 px-6 py-3.5 font-semibold text-white opacity-60"
-          >
-            Crear materia · pronto
-          </button>
         </div>
-      </section>
-    </main>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {subjects.map((subject) => {
+            const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
+            const count = subject.courses?.[0]?.count ?? 0;
+            return (
+              <li key={subject.id}>
+                <Link
+                  href={`/materias/${subject.id}`}
+                  className={`block rounded-[24px] p-6 text-white transition hover:-translate-y-1 ${color.bg}`}
+                >
+                  <h3 className="text-2xl font-extrabold">{subject.name}</h3>
+                  <p className="mt-6 text-sm font-semibold opacity-90">
+                    {count === 1 ? "1 curso" : `${count} cursos`}
+                  </p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </TeacherShell>
   );
 }
