@@ -1,16 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
-import { createCourse, type FormState } from "../actions";
+import { useFormAction } from "@/components/useFormAction";
+import { createCourse } from "../actions";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
 import { GRADES } from "@/lib/subjects";
 
 export function NewCourseForm({ subjectId }: { subjectId: string }) {
-  const [state, action, pending] = useActionState<FormState, FormData>(createCourse, {});
+  const { state, pending, formRef, onSubmit } = useFormAction(createCourse);
 
   return (
-    <form action={action} className="space-y-4 rounded-[28px] bg-cream p-6 shadow-[0_0_0_1px_var(--color-night-100)] md:p-7">
+    <form ref={formRef} onSubmit={onSubmit} className="space-y-4 rounded-[28px] bg-cream p-6 shadow-[0_0_0_1px_var(--color-night-100)] md:p-7">
       <h2 className="text-2xl font-extrabold">Agregar curso</h2>
       <input type="hidden" name="subject_id" value={subjectId} />
       <div className="grid gap-4 md:grid-cols-2">

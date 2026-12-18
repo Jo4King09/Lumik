@@ -1,17 +1,17 @@
 "use client";
 
+import { useFormAction } from "@/components/useFormAction";
 import Link from "next/link";
-import { useActionState } from "react";
-import { createSubject, type FormState } from "../actions";
+import { createSubject } from "../actions";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
 import { SUBJECT_COLORS } from "@/lib/subjects";
 
 export function NewSubjectForm() {
-  const [state, action, pending] = useActionState<FormState, FormData>(createSubject, {});
+  const { state, pending, formRef, onSubmit } = useFormAction(createSubject);
 
   return (
-    <form action={action} className="max-w-xl space-y-6">
+    <form ref={formRef} onSubmit={onSubmit} className="max-w-xl space-y-6">
       <FormField label="Nombre de la materia" name="name" placeholder="Ej.: Matemáticas" maxLength={60} required />
 
       <label className="block">
