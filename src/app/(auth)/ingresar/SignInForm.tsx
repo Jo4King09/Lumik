@@ -1,17 +1,17 @@
 "use client";
 
+import { useFormAction } from "@/components/useFormAction";
 import Link from "next/link";
-import { useActionState } from "react";
-import { signIn, type AuthState } from "../actions";
+import { signIn } from "../actions";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
 import { SubmitButton } from "@/components/SubmitButton";
 
 export function SignInForm() {
-  const [state, action, pending] = useActionState<AuthState, FormData>(signIn, {});
+  const { state, pending, formRef, onSubmit } = useFormAction(signIn);
 
   return (
-    <form action={action} className="space-y-5">
+    <form ref={formRef} onSubmit={onSubmit} className="space-y-5">
       <div>
         <h1 className="text-3xl font-extrabold">Hola de nuevo</h1>
         <p className="mt-2 text-night-700">Tu cielo te está esperando.</p>
