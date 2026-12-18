@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /** Rutas que requieren haber iniciado sesión. */
-const PROTECTED_PREFIXES = ["/inicio", "/materias", "/cursos", "/unidades"];
+const PROTECTED_PREFIXES = ["/inicio", "/materias", "/cursos", "/unidades", "/tareas"];
 /** Rutas que no tienen sentido con sesión iniciada. */
 const GUEST_ONLY = ["/ingresar", "/registro"];
 

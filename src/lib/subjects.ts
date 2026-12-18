@@ -19,3 +19,8 @@ export const GRADES = [
   "1° básico", "2° básico", "3° básico", "4° básico", "5° básico", "6° básico",
   "7° básico", "8° básico", "1° medio", "2° medio", "3° medio", "4° medio",
 ] as const;
+
+/** Colores de una materia a partir de lo que viene de la base de datos. */
+export function subjectColor(value?: string | null) {
+  return SUBJECT_COLORS[value && isSubjectColor(value) ? value : "blue"];
+}

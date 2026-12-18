@@ -6,7 +6,7 @@ import { FormField } from "@/components/FormField";
 import { createAssignment } from "../actions";
 
 export function NewAssignmentForm({ unitId }: { unitId: string }) {
-  const { state, pending, formRef, onSubmit } = useFormAction(createAssignment, toUtc);
+  const { state, pending, formRef, onSubmit } = useFormAction(createAssignment, { prepare: toUtc });
 
 
   return (

@@ -7,31 +7,39 @@ import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
 import { createClient } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
-import { requireTeacher } from "@/lib/teacher";
+import { getCurrentProfile } from "@/lib/auth";
 import { moveUnit } from "../actions";
 import { NewUnitForm } from "./NewUnitForm";
+import { StudentCourse } from "./StudentCourse";
 
 export const metadata: Metadata = { title: "Curso · Lumik" };
 
 export default function CoursePage({ params }: PageProps<"/cursos/[id]">) {
   return (
+    <Suspense fallback={<Loading />}>
+      <CourseByRole params={params} />
+    </Suspense>
+  );
+}
+
+async function CourseByRole({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const profile = await getCurrentProfile();
+  if (profile.role === "student") return <StudentCourse id={id} />;
+  return (
     <TeacherShell>
-      <Suspense fallback={<p className="text-night-500">Cargando curso…</p>}>
-        <CourseDetail params={params} />
-      </Suspense>
+      <CourseDetail id={id} />
     </TeacherShell>
   );
 }
 
-async function CourseDetail({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  await requireTeacher();
+async function CourseDetail({ id }: { id: string }) {
 
   const supabase = await createClient();
   const { data: course } = await supabase
     .from("courses")
     .select(
-      "id, name, grade, join_code, subjects (id, name, color), units (id, title, position, contents (count), assignments (count))",
+      "id, name, grade, join_code, subjects (id, name, color), units (id, title, position, contents (count), assignments (count)), enrollments (created_at, profiles (full_name))",
     )
     .eq("id", id)
     .order("position", { referencedTable: "units" })
@@ -41,6 +49,10 @@ async function CourseDetail({ params }: { params: Promise<{ id: string }> }) {
   const subject = course.subjects;
   const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
   const units = course.units ?? [];
+  const students = (course.enrollments ?? [])
+    .map((e) => e.profiles?.full_name ?? "")
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, "es"));
 
   return (
     <>
@@ -104,6 +116,21 @@ async function CourseDetail({ params }: { params: Promise<{ id: string }> }) {
       )}
 
       <NewUnitForm courseId={course.id} />
+
+      <h2 className="mt-14 text-2xl font-extrabold">Alumnos ({students.length})</h2>
+      {students.length === 0 ? (
+        <p className="mt-3 text-night-700">
+          Aún no se une nadie. Comparte el código <strong className="font-display tracking-[0.12em]">{course.join_code}</strong> con tus alumnos.
+        </p>
+      ) : (
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+          {students.map((name, index) => (
+            <li key={`${name}-${index}`} className="rounded-2xl bg-night-100/60 px-4 py-3 font-medium">
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }
@@ -123,4 +150,8 @@ function MoveButton({ unitId, direction, disabled }: { unitId: string; direction
       </button>
     </form>
   );
+}
+
+function Loading() {
+  return <main className="flex flex-1 items-center justify-center text-night-500">Cargando curso…</main>;
 }
