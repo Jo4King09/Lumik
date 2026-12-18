@@ -5,35 +5,44 @@ import { Suspense } from "react";
 import { TeacherShell } from "@/components/TeacherShell";
 import { createClient } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
-import { requireTeacher } from "@/lib/teacher";
-import { formatDue, youtubeId } from "@/lib/units";
+import { getCurrentProfile } from "@/lib/auth";
+import { formatDue } from "@/lib/units";
+import { CONTENT_LABEL, ContentBody } from "@/components/ContentBody";
 import { deleteAssignment, deleteContent } from "../actions";
 import { NewAssignmentForm } from "./NewAssignmentForm";
 import { NewContentForm } from "./NewContentForm";
+import { StudentUnit } from "./StudentUnit";
 
 export const metadata: Metadata = { title: "Unidad · Lumik" };
 
 export default function UnitPage({ params }: PageProps<"/unidades/[id]">) {
   return (
+    <Suspense fallback={<main className="flex flex-1 items-center justify-center text-night-500">Cargando unidad…</main>}>
+      <UnitByRole params={params} />
+    </Suspense>
+  );
+}
+
+async function UnitByRole({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const profile = await getCurrentProfile();
+  if (profile.role === "student") return <StudentUnit id={id} />;
+  return (
     <TeacherShell>
-      <Suspense fallback={<p className="text-night-500">Cargando unidad…</p>}>
-        <UnitDetail params={params} />
-      </Suspense>
+      <UnitDetail id={id} />
     </TeacherShell>
   );
 }
 
 const card = "rounded-[24px] bg-paper p-6 shadow-[0_0_0_1px_var(--color-night-100),0_12px_30px_-20px_rgb(27_31_75/0.3)]";
 
-async function UnitDetail({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  await requireTeacher();
+async function UnitDetail({ id }: { id: string }) {
 
   const supabase = await createClient();
   const { data: unit } = await supabase
     .from("units")
     .select(
-      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, created_at), assignments (id, title, instructions, due_at)",
+      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, created_at), assignments (id, title, instructions, due_at, submissions (count))",
     )
     .eq("id", id)
     .order("created_at", { referencedTable: "contents" })
@@ -70,42 +79,18 @@ async function UnitDetail({ params }: { params: Promise<{ id: string }> }) {
           ) : (
             <ul className="mb-6 space-y-4">
               {contents.map((item) => {
-                const videoId = item.kind === "video" && item.url ? youtubeId(item.url) : null;
                 return (
                   <li key={item.id} className={card}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-xs font-semibold tracking-[0.12em] text-night-500 uppercase">
-                          {item.kind === "text" ? "Texto" : item.kind === "video" ? "Video" : "Enlace"}
+                          {CONTENT_LABEL[item.kind]}
                         </p>
                         <h3 className="mt-1 text-xl font-extrabold">{item.title}</h3>
                       </div>
                       <DeleteButton action={deleteContent} id={item.id} unitId={unit.id} label={`Borrar ${item.title}`} />
                     </div>
-                    {item.kind === "text" && <p className="mt-3 whitespace-pre-line text-night-700">{item.body}</p>}
-                    {videoId && (
-                      <div className="mt-4 aspect-video overflow-hidden rounded-2xl bg-night-950">
-                        <iframe
-                          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-                          title={item.title}
-                          className="size-full"
-                          loading="lazy"
-                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
-                    )}
-                    {item.kind === "link" && item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-block max-w-full truncate font-semibold text-night-700 underline decoration-night-200 underline-offset-4 hover:decoration-night-500"
-                      >
-                        {item.url}
-                      </a>
-                    )}
-                    {item.kind !== "text" && item.body && <p className="mt-3 text-night-700">{item.body}</p>}
+                    <ContentBody item={item} />
                   </li>
                 );
               })}
@@ -132,6 +117,12 @@ async function UnitDetail({ params }: { params: Promise<{ id: string }> }) {
                     Entrega: {formatDue(task.due_at)}
                   </p>
                   {task.instructions && <p className="mt-3 whitespace-pre-line text-night-700">{task.instructions}</p>}
+                  <Link
+                    href={`/tareas/${task.id}`}
+                    className="mt-4 inline-flex rounded-full bg-night-100 px-5 py-2.5 text-sm font-semibold text-night-900 transition hover:bg-night-200"
+                  >
+                    Ver entregas ({task.submissions?.[0]?.count ?? 0}) →
+                  </Link>
                 </li>
               ))}
             </ul>

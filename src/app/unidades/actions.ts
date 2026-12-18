@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { requireTeacher, text, type FormState } from "@/lib/teacher";
+import { requireStudent, requireTeacher, text, type FormState } from "@/lib/actions";
 import { isContentKind, youtubeId } from "@/lib/units";
 
 function isHttpsUrl(value: string) {
@@ -93,4 +93,31 @@ export async function deleteAssignment(formData: FormData) {
   const supabase = await createClient();
   await supabase.from("assignments").delete().eq("id", id);
   revalidatePath(`/unidades/${unitId}`);
+}
+
+export async function submitAssignment(_prev: FormState, formData: FormData): Promise<FormState> {
+  const profile = await requireStudent();
+  const assignmentId = text(formData, "assignment_id");
+  const unitId = text(formData, "unit_id");
+  const body = text(formData, "body");
+
+  if (!body) return { error: "Escribe tu respuesta antes de entregar." };
+  if (body.length > 5000) return { error: "Tu respuesta es muy larga (máximo 5.000 caracteres)." };
+
+  const supabase = await createClient();
+  const { data: existing } = await supabase
+    .from("submissions")
+    .select("id")
+    .eq("assignment_id", assignmentId)
+    .eq("student_id", profile.id)
+    .maybeSingle();
+  // Las políticas solo dejan entregar o corregir antes de la fecha y sin nota.
+  const { data: saved, error } = existing
+    ? await supabase.from("submissions").update({ body }).eq("id", existing.id).select("id")
+    : await supabase.from("submissions").insert({ assignment_id: assignmentId, student_id: profile.id, body }).select("id");
+  if (error || !saved?.length) return { error: "No pudimos entregar. Puede que la fecha ya haya pasado o que ya tenga nota." };
+
+  revalidatePath(`/unidades/${unitId}`);
+  revalidatePath("/inicio");
+  return { ok: true };
 }

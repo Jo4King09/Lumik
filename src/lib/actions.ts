@@ -16,3 +16,10 @@ export async function requireTeacher() {
   if (profile.role !== "teacher") redirect("/inicio");
   return profile;
 }
+
+/** Devuelve el perfil si es alumno; si no, lo manda a su inicio. */
+export async function requireStudent() {
+  const profile = await getCurrentProfile();
+  if (profile.role !== "student") redirect("/inicio");
+  return profile;
+}

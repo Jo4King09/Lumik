@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { GRADES, isSubjectColor } from "@/lib/subjects";
-import { requireTeacher, text, type FormState } from "@/lib/teacher";
+import { requireTeacher, text, type FormState } from "@/lib/actions";
 
 export type { FormState };
 
