@@ -5,9 +5,11 @@ import { Suspense } from "react";
 import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { getLearningAreas } from "@/lib/learningAreas";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
 import { CopyCode } from "@/components/CopyCode";
 import { NewCourseForm } from "./NewCourseForm";
+import { SubjectAreaForm } from "./SubjectAreaForm";
 
 export const metadata: Metadata = { title: "Materia · Lumik" };
 
@@ -51,6 +53,10 @@ async function SubjectDetail({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </div>
 
+      <Suspense fallback={null}>
+        <SubjectArea subjectId={subject.id} />
+      </Suspense>
+
       <h2 className="mt-12 mb-4 text-2xl font-extrabold">Cursos</h2>
       {courses.length === 0 ? (
         <p className="mb-6 text-night-700">
@@ -83,4 +89,15 @@ async function SubjectDetail({ params }: { params: Promise<{ id: string }> }) {
       <NewCourseForm subjectId={subject.id} />
     </>
   );
+}
+
+/** La asignatura del currículum a la que corresponde la materia. */
+async function SubjectArea({ subjectId }: { subjectId: string }) {
+  const supabase = await createClient();
+  const [areas, { data }] = await Promise.all([
+    getLearningAreas(),
+    supabase.from("subjects").select("area_code").eq("id", subjectId).maybeSingle(),
+  ]);
+  if (!data || areas.length === 0) return null;
+  return <SubjectAreaForm subjectId={subjectId} areas={areas} areaCode={data.area_code} />;
 }

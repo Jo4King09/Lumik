@@ -191,6 +191,102 @@ export type Database = {
           },
         ];
       };
+      grades: {
+        Row: {
+          name: string;
+          number: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          name: string;
+          number: number;
+        };
+        Update: {
+          name?: string;
+          number?: number;
+        };
+        Relationships: [];
+      };
+      learning_areas: {
+        Row: {
+          code: string;
+          first_grade: number;
+          last_grade: number;
+          name: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          first_grade?: number;
+          last_grade?: number;
+          name: string;
+          position: number;
+        };
+        Update: {
+          code?: string;
+          first_grade?: number;
+          last_grade?: number;
+          name?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learning_areas_first_grade_fkey";
+            columns: ["first_grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+          {
+            foreignKeyName: "learning_areas_last_grade_fkey";
+            columns: ["last_grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+        ];
+      };
+      learning_objectives: {
+        Row: {
+          area_code: string;
+          code: string;
+          description: string;
+          grade: number;
+          id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          area_code: string;
+          code: string;
+          description: string;
+          grade: number;
+          id?: string;
+        };
+        Update: {
+          area_code?: string;
+          code?: string;
+          description?: string;
+          grade?: number;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learning_objectives_area_code_fkey";
+            columns: ["area_code"];
+            isOneToOne: false;
+            referencedRelation: "learning_areas";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "learning_objectives_grade_fkey";
+            columns: ["grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -213,8 +309,59 @@ export type Database = {
         };
         Relationships: [];
       };
+      skills: {
+        Row: {
+          area_code: string;
+          first_grade: number;
+          id: string;
+          last_grade: number;
+          name: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          area_code: string;
+          first_grade: number;
+          id?: string;
+          last_grade: number;
+          name: string;
+          position: number;
+        };
+        Update: {
+          area_code?: string;
+          first_grade?: number;
+          id?: string;
+          last_grade?: number;
+          name?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "skills_area_code_fkey";
+            columns: ["area_code"];
+            isOneToOne: false;
+            referencedRelation: "learning_areas";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "skills_first_grade_fkey";
+            columns: ["first_grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+          {
+            foreignKeyName: "skills_last_grade_fkey";
+            columns: ["last_grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+        ];
+      };
       subjects: {
         Row: {
+          area_code: string | null;
           color: Database["public"]["Enums"]["subject_color"];
           created_at: string;
           description: string | null;
@@ -224,6 +371,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          area_code?: string | null;
           color?: Database["public"]["Enums"]["subject_color"];
           created_at?: string;
           description?: string | null;
@@ -232,6 +380,7 @@ export type Database = {
           teacher_id: string;
         };
         Update: {
+          area_code?: string | null;
           color?: Database["public"]["Enums"]["subject_color"];
           created_at?: string;
           description?: string | null;
@@ -240,6 +389,13 @@ export type Database = {
           teacher_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "subjects_area_code_fkey";
+            columns: ["area_code"];
+            isOneToOne: false;
+            referencedRelation: "learning_areas";
+            referencedColumns: ["code"];
+          },
           {
             foreignKeyName: "subjects_teacher_id_fkey";
             columns: ["teacher_id"];

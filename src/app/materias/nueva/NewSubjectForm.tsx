@@ -5,14 +5,17 @@ import Link from "next/link";
 import { createSubject } from "../actions";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
+import { LearningAreaSelect, type LearningArea } from "@/components/LearningAreaSelect";
 import { SUBJECT_COLORS } from "@/lib/subjects";
 
-export function NewSubjectForm() {
+export function NewSubjectForm({ areas }: { areas: LearningArea[] }) {
   const { state, pending, formRef, onSubmit } = useFormAction(createSubject);
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="max-w-xl space-y-6">
       <FormField label="Nombre de la materia" name="name" placeholder="Ej.: Matemáticas" maxLength={60} required />
+
+      {areas.length > 0 && <LearningAreaSelect areas={areas} />}
 
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-night-700">Descripción (opcional)</span>
