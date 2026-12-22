@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TeacherShell } from "@/components/TeacherShell";
+import { FileLink } from "@/components/FileLink";
 import { createClient } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
 import { getCurrentProfile } from "@/lib/auth";
@@ -42,7 +43,7 @@ async function UnitDetail({ id }: { id: string }) {
   const { data: unit } = await supabase
     .from("units")
     .select(
-      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, created_at), assignments (id, title, instructions, due_at, submissions (count))",
+      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (count))",
     )
     .eq("id", id)
     .order("created_at", { referencedTable: "contents" })
@@ -117,6 +118,7 @@ async function UnitDetail({ id }: { id: string }) {
                     Entrega: {formatDue(task.due_at)}
                   </p>
                   {task.instructions && <p className="mt-3 whitespace-pre-line text-night-700">{task.instructions}</p>}
+                  {task.file_path && <FileLink path={task.file_path} name={task.file_name ?? "Archivo"} />}
                   <Link
                     href={`/tareas/${task.id}`}
                     className="mt-4 inline-flex rounded-full bg-night-100 px-5 py-2.5 text-sm font-semibold text-night-900 transition hover:bg-night-200"

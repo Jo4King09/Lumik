@@ -1,8 +1,10 @@
+import { FileLink } from "@/components/FileLink";
+import { fileUrl } from "@/lib/files";
 import { youtubeId } from "@/lib/units";
 
-type Content = { kind: string; title: string; body: string | null; url: string | null };
+type Content = { kind: string; title: string; body: string | null; url: string | null; file_path: string | null; file_name: string | null };
 
-export const CONTENT_LABEL: Record<string, string> = { text: "Texto", video: "Video", link: "Enlace" };
+export const CONTENT_LABEL: Record<string, string> = { text: "Texto", video: "Video", link: "Enlace", pdf: "PDF", image: "Imagen" };
 
 /** Cuerpo de un contenido de la unidad: texto, video de YouTube o enlace. */
 export function ContentBody({ item }: { item: Content }) {
@@ -31,6 +33,12 @@ export function ContentBody({ item }: { item: Content }) {
         >
           {item.url}
         </a>
+      )}
+      {item.kind === "pdf" && item.file_path && <FileLink path={item.file_path} name={item.file_name ?? "Abrir PDF"} />}
+      {item.kind === "image" && item.file_path && (
+        // La imagen es privada: pasa por /archivos, que next/image no puede optimizar.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={fileUrl(item.file_path)} alt={item.title} loading="lazy" className="mt-4 w-full rounded-2xl" />
       )}
       {item.kind !== "text" && item.body && <p className="mt-3 text-night-700">{item.body}</p>}
     </>

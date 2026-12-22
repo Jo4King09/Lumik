@@ -23,6 +23,8 @@ export const CONTENT_KINDS = {
   text: "Texto",
   link: "Enlace",
   video: "Video de YouTube",
+  pdf: "PDF",
+  image: "Imagen",
 } as const;
 
 export type ContentKind = keyof typeof CONTENT_KINDS;
