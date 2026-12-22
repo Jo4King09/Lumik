@@ -13,6 +13,7 @@ export async function createSubject(_prev: FormState, formData: FormData): Promi
   const name = text(formData, "name");
   const description = text(formData, "description");
   const color = text(formData, "color");
+  const areaCode = text(formData, "area_code");
 
   if (!name) return { error: "Escribe el nombre de la materia." };
   if (name.length > 60) return { error: "El nombre es muy largo (máximo 60 caracteres)." };
@@ -22,13 +23,37 @@ export async function createSubject(_prev: FormState, formData: FormData): Promi
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("subjects")
-    .insert({ teacher_id: profile.id, name, description: description || null, color })
+    .insert({
+      teacher_id: profile.id,
+      name,
+      description: description || null,
+      color,
+      ...(areaCode && { area_code: areaCode }),
+    })
     .select("id")
     .single();
   if (error || !data) return { error: "No pudimos crear la materia. Intenta de nuevo." };
 
   revalidatePath("/inicio");
   redirect(`/materias/${data.id}`);
+}
+
+export async function updateSubjectArea(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireTeacher();
+  const id = text(formData, "subject_id");
+  const areaCode = text(formData, "area_code");
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("subjects")
+    .update({ area_code: areaCode || null })
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error || !data) return { error: "No pudimos guardar la asignatura. Intenta de nuevo." };
+
+  revalidatePath(`/materias/${id}`);
+  return { ok: true };
 }
 
 export async function createCourse(_prev: FormState, formData: FormData): Promise<FormState> {
