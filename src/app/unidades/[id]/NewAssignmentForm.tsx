@@ -3,11 +3,13 @@
 import { useFormAction } from "@/components/useFormAction";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
+import { FileInput } from "@/components/FileInput";
+import { IMAGE_TYPES, PDF_TYPES } from "@/lib/files";
+import { uploadFile } from "@/lib/uploadFile";
 import { createAssignment } from "../actions";
 
 export function NewAssignmentForm({ unitId }: { unitId: string }) {
-  const { state, pending, formRef, onSubmit } = useFormAction(createAssignment, { prepare: toUtc });
-
+  const { state, pending, formRef, onSubmit } = useFormAction(createAssignment, { prepare });
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4 rounded-[28px] bg-cream p-6 shadow-[0_0_0_1px_var(--color-night-100)] md:p-7">
@@ -30,6 +32,7 @@ export function NewAssignmentForm({ unitId }: { unitId: string }) {
         type="datetime-local"
         required
       />
+      <FileInput label="Archivo (opcional)" accept={`${PDF_TYPES},${IMAGE_TYPES}`} hint="Un PDF o una imagen, máximo 50 MB." />
       <FormError message={state.error} />
       <button
         type="submit"
@@ -40,6 +43,11 @@ export function NewAssignmentForm({ unitId }: { unitId: string }) {
       </button>
     </form>
   );
+}
+
+function prepare(formData: FormData) {
+  toUtc(formData);
+  return uploadFile(formData);
 }
 
 /** La fecha se elige en la hora del navegador y se envía en formato ISO (UTC). */

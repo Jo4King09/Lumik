@@ -4,6 +4,9 @@ import { useFormAction } from "@/components/useFormAction";
 import { useState } from "react";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
+import { FileInput } from "@/components/FileInput";
+import { IMAGE_TYPES, PDF_TYPES } from "@/lib/files";
+import { uploadFile } from "@/lib/uploadFile";
 import { CONTENT_KINDS, type ContentKind } from "@/lib/units";
 import { createContent } from "../actions";
 
@@ -11,7 +14,7 @@ const textareaClass =
   "w-full rounded-2xl bg-paper px-4 py-3.5 text-base text-night-900 shadow-[inset_0_0_0_1.5px_var(--color-night-100)] outline-none transition placeholder:text-night-500/60 focus:shadow-[inset_0_0_0_2px_var(--color-night-500)]";
 
 export function NewContentForm({ unitId }: { unitId: string }) {
-  const { state, pending, formRef, onSubmit } = useFormAction(createContent);
+  const { state, pending, formRef, onSubmit } = useFormAction(createContent, { prepare: uploadFile });
   const [kind, setKind] = useState<ContentKind>("text");
 
   return (
@@ -46,6 +49,15 @@ export function NewContentForm({ unitId }: { unitId: string }) {
         </label>
       ) : (
         <>
+          {kind === "pdf" || kind === "image" ? (
+            <FileInput
+              key={kind}
+              label={kind === "pdf" ? "Archivo PDF" : "Imagen"}
+              accept={kind === "pdf" ? PDF_TYPES : IMAGE_TYPES}
+              hint={kind === "pdf" ? "Máximo 50 MB. Si el libro pesa más, sube solo los capítulos que vas a usar." : "JPG, PNG o WebP, máximo 50 MB."}
+              required
+            />
+          ) : (
           <FormField
             label={kind === "video" ? "Enlace del video de YouTube" : "Enlace"}
             name="url"
@@ -55,6 +67,7 @@ export function NewContentForm({ unitId }: { unitId: string }) {
             maxLength={500}
             required
           />
+          )}
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-night-700">Nota para tus alumnos (opcional)</span>
             <textarea name="body" rows={2} maxLength={5000} className={textareaClass} placeholder="Ej.: Mírenlo antes de la clase del jueves." />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CONTENT_LABEL, ContentBody } from "@/components/ContentBody";
 import { StudentShell } from "@/components/StudentShell";
+import { FileLink } from "@/components/FileLink";
 import { createClient } from "@/lib/supabase/server";
 import { subjectColor } from "@/lib/subjects";
 import { formatDue, formatGrade, isOpen } from "@/lib/units";
@@ -13,7 +14,7 @@ export async function StudentUnit({ id }: { id: string }) {
   const { data: unit } = await supabase
     .from("units")
     .select(
-      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, created_at), assignments (id, title, instructions, due_at, submissions (body, submitted_at, grade, feedback))",
+      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (body, submitted_at, grade, feedback))",
     )
     .eq("id", id)
     .order("created_at", { referencedTable: "contents" })
@@ -77,6 +78,7 @@ export async function StudentUnit({ id }: { id: string }) {
                     </div>
                     <p className="mt-2 text-sm text-glow-300">Entrega: {formatDue(task.due_at)}</p>
                     {task.instructions && <p className="mt-3 whitespace-pre-line text-night-100">{task.instructions}</p>}
+                  {task.file_path && <FileLink path={task.file_path} name={task.file_name ?? "Archivo"} />}
 
                     {graded && submission ? (
                       <div className="mt-5 rounded-2xl bg-night-950/60 p-5">

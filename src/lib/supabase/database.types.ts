@@ -38,6 +38,8 @@ export type Database = {
         Row: {
           created_at: string;
           due_at: string;
+          file_name: string | null;
+          file_path: string | null;
           id: string;
           instructions: string | null;
           title: string;
@@ -47,6 +49,8 @@ export type Database = {
         Insert: {
           created_at?: string;
           due_at: string;
+          file_name?: string | null;
+          file_path?: string | null;
           id?: string;
           instructions?: string | null;
           title: string;
@@ -55,6 +59,8 @@ export type Database = {
         Update: {
           created_at?: string;
           due_at?: string;
+          file_name?: string | null;
+          file_path?: string | null;
           id?: string;
           instructions?: string | null;
           title?: string;
@@ -74,6 +80,8 @@ export type Database = {
         Row: {
           body: string | null;
           created_at: string;
+          file_name: string | null;
+          file_path: string | null;
           id: string;
           kind: Database["public"]["Enums"]["content_kind"];
           title: string;
@@ -84,6 +92,8 @@ export type Database = {
         Insert: {
           body?: string | null;
           created_at?: string;
+          file_name?: string | null;
+          file_path?: string | null;
           id?: string;
           kind: Database["public"]["Enums"]["content_kind"];
           title: string;
@@ -93,6 +103,8 @@ export type Database = {
         Update: {
           body?: string | null;
           created_at?: string;
+          file_name?: string | null;
+          file_path?: string | null;
           id?: string;
           kind?: Database["public"]["Enums"]["content_kind"];
           title?: string;
@@ -339,9 +351,10 @@ export type Database = {
       teaches_course: { Args: { target_course: string }; Returns: boolean };
       teaches_student: { Args: { target_student: string }; Returns: boolean };
       teaches_unit: { Args: { target_unit: string }; Returns: boolean };
+      unit_of_file: { Args: { file_path: string }; Returns: string };
     };
     Enums: {
-      content_kind: "text" | "link" | "video";
+      content_kind: "text" | "link" | "video" | "pdf" | "image";
       subject_color:
         | "blue"
         | "coral"
@@ -485,7 +498,7 @@ export const Constants = {
   },
   public: {
     Enums: {
-      content_kind: ["text", "link", "video"],
+      content_kind: ["text", "link", "video", "pdf", "image"],
       subject_color: [
         "blue",
         "coral",
