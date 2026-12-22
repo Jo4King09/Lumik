@@ -2,22 +2,11 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { GRADES, isSubjectColor } from "@/lib/subjects";
+import { requireTeacher, text, type FormState } from "@/lib/teacher";
 
-export type FormState = { error?: string; ok?: boolean };
-
-function text(formData: FormData, key: string) {
-  const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
-}
-
-async function requireTeacher() {
-  const profile = await getCurrentProfile();
-  if (profile.role !== "teacher") redirect("/inicio");
-  return profile;
-}
+export type { FormState };
 
 export async function createSubject(_prev: FormState, formData: FormData): Promise<FormState> {
   const profile = await requireTeacher();

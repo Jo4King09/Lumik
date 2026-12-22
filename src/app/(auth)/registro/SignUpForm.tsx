@@ -1,8 +1,8 @@
 "use client";
 
+import { useFormAction } from "@/components/useFormAction";
 import Link from "next/link";
-import { useActionState } from "react";
-import { signUp, type AuthState } from "../actions";
+import { signUp } from "../actions";
 import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -13,7 +13,7 @@ const ROLES = [
 ] as const;
 
 export function SignUpForm() {
-  const [state, action, pending] = useActionState<AuthState, FormData>(signUp, {});
+  const { state, pending, formRef, onSubmit } = useFormAction(signUp);
 
   if (state.checkEmail) {
     return (
@@ -27,7 +27,7 @@ export function SignUpForm() {
   }
 
   return (
-    <form action={action} className="space-y-5">
+    <form ref={formRef} onSubmit={onSubmit} className="space-y-5">
       <div>
         <h1 className="text-3xl font-extrabold">Crea tu cuenta</h1>
         <p className="mt-2 text-night-700">Tu primera estrella te espera.</p>

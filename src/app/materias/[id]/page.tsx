@@ -6,7 +6,7 @@ import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
-import { CopyCode } from "./CopyCode";
+import { CopyCode } from "@/components/CopyCode";
 import { NewCourseForm } from "./NewCourseForm";
 
 export const metadata: Metadata = { title: "Materia · Lumik" };
@@ -69,6 +69,12 @@ async function SubjectDetail({ params }: { params: Promise<{ id: string }> }) {
                 </div>
                 <CopyCode code={course.join_code} />
               </div>
+              <Link
+                href={`/cursos/${course.id}`}
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-night-100 px-5 py-2.5 text-sm font-semibold text-night-900 transition hover:bg-night-200"
+              >
+                Unidades y tareas →
+              </Link>
             </li>
           ))}
         </ul>
