@@ -4,7 +4,7 @@ Este documento define qué hace la primera versión de Lumik antes de programarl
 
 ## Para qué
 
-Que un profesor pueda armar su materia en Lumik y que sus alumnos aprendan con tareas y con juegos cortos hechos con ese mismo contenido. El éxito de esta versión: un profesor real arma un curso y sus alumnos vuelven a jugar varios días seguidos.
+Que un profesor pueda armar su materia en Lumik y que sus alumnos aprendan con tareas y con juegos cortos hechos con ese mismo contenido. Y que cualquier alumno, de cualquier curso, pueda reforzar lo que mide el SIMCE. El éxito de esta versión: un profesor real arma un curso y sus alumnos vuelven a jugar varios días seguidos.
 
 ## Quiénes la usan
 
@@ -26,6 +26,15 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 ```
 
 "Curso" es el grupo de alumnos (como 7°B), y los temas se ordenan en **Unidades** dentro del curso. Así los alumnos de un mismo curso son los "compañeros" que más adelante se enfrentarán en el juego multijugador.
+
+## Las dos secciones
+
+- **Clases**: lo que arma el profesor. Materias, cursos, unidades, contenido, tareas y juegos.
+- **SIMCE**: práctica por habilidad para todos los niveles, con más énfasis en Lectura y Matemática. El alumno entra cuando quiere, aunque no tenga un profesor en Lumik. El profesor también puede enviar una práctica a su curso.
+
+Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso del alumno. Cada pregunta del banco lleva asignatura, nivel, objetivo de aprendizaje, habilidad y dificultad, y una persona la aprueba antes de que la vea un alumno.
+
+**[propuesta]** El profesor elige si una práctica SIMCE enviada lleva nota. Lo que el alumno practica por su cuenta nunca lleva nota.
 
 ## Lo que hace el profesor
 
@@ -50,7 +59,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 
 ## Cómo funcionan los juegos
 
-- Una **lección** son **8 preguntas** al azar de la unidad, mezclando los tipos. **[propuesta]**
+- Una **lección** son **8 preguntas** al azar de la unidad (en Clases) o de la habilidad (en SIMCE), mezclando los tipos. **[propuesta]**
 - Después de cada respuesta se ve al tiro si estuvo bien y, si estuvo mal, cuál era la correcta.
 - Las preguntas falladas vuelven a aparecer al final de la lección.
 - **Puntos (XP)**: 10 por respuesta correcta y un bono por terminar la lección.
@@ -70,7 +79,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 - Juego multijugador entre compañeros.
 - Suscripciones y pagos.
 - Cuentas de colegio y administrador.
-- Generar preguntas con IA.
+- Generar preguntas con IA dentro de la app, desde el material del profesor.
 - Chat o foro del curso.
 - App nativa para iOS o Android.
 
@@ -79,3 +88,6 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 1. "Curso" es el grupo de alumnos (ej. 7°B) y los temas van en unidades.
 2. Edades: 6 a 18 años (1° básico a 4° medio).
 3. Notas de tareas en escala de 1,0 a 7,0.
+4. Lumik tiene dos secciones, Clases y SIMCE, para todos los cursos y todas las materias.
+5. La práctica SIMCE es libre para el alumno, y el profesor también puede enviarla.
+6. No se usan libros con derechos de autor.
