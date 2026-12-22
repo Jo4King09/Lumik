@@ -54,7 +54,7 @@ export function NewContentForm({ unitId }: { unitId: string }) {
               key={kind}
               label={kind === "pdf" ? "Archivo PDF" : "Imagen"}
               accept={kind === "pdf" ? PDF_TYPES : IMAGE_TYPES}
-              hint={kind === "pdf" ? "Máximo 50 MB. Si el libro pesa más, sube solo los capítulos que vas a usar." : "JPG, PNG o WebP, máximo 50 MB."}
+              hint={kind === "pdf" ? "Material tuyo o de uso libre, máximo 50 MB." : "JPG, PNG o WebP, máximo 50 MB."}
               required
             />
           ) : (

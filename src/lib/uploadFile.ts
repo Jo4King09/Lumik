@@ -13,7 +13,7 @@ export async function uploadFile(formData: FormData): Promise<string | void> {
   const extension = fileExtension(file.type);
   if (!extension) return "Ese archivo no se puede subir. Usa un PDF o una imagen JPG, PNG o WebP.";
   if (file.size > MAX_FILE_BYTES) {
-    return "El archivo pesa más de 50 MB. Divide el PDF y sube solo los capítulos que vas a usar.";
+    return "El archivo pesa más de 50 MB. Divídelo en partes o usa una versión más liviana.";
   }
 
   const path = `${formData.get("unit_id")}/${crypto.randomUUID()}.${extension}`;
