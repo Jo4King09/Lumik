@@ -18,10 +18,31 @@ Documento corto que Joaquín aprueba antes de programar:
 - El profesor sube contenido y crea tareas.
 - El alumno se une a un curso con un código, ve el contenido y entrega tareas.
 
-## Etapa 4: Juegos estilo Duolingo
-- Lecciones cortas armadas con las preguntas del profesor.
-- Puntos, racha de días y progreso por alumno.
+Desde la etapa 4, Lumik tiene dos secciones que avanzan juntas: **Clases** (la maneja el profesor) y **SIMCE** (el alumno practica cuando quiere, y el profesor también puede enviar prácticas). Las dos son para todos los cursos, de 1° básico a 4° medio.
+
+## Etapa 4: Base común de Clases y SIMCE
+- Lista de asignaturas, niveles, objetivos de aprendizaje y habilidades.
+- Banco de preguntas compartido, donde solo se publican las preguntas aprobadas por una persona.
+- Menú con las secciones Clases y SIMCE.
+- Nivel de cada alumno, para mostrarle la práctica que le corresponde.
+
+## Etapa 5: Practicar
+- Lecciones cortas estilo Duolingo, en Clases y en SIMCE.
+- El profesor crea preguntas para sus unidades.
+- El profesor envía prácticas SIMCE a su curso y elige si llevan nota.
+
+## Etapa 6: Contenido para todo el colegio
+- Lectura y Matemática en los 12 niveles: pocas preguntas en todos primero, y después crecen parejo.
+- Ciencias Naturales, partiendo por los niveles hasta 6° básico.
+- Historia, Inglés y las demás asignaturas.
+- Solo preguntas y textos originales o de dominio público. No se usan libros con derechos de autor.
+
+## Etapa 7: Progreso y ensayos
+- Puntos, racha de días y progreso por alumno, compartidos entre las dos secciones.
+- Ensayo SIMCE completo, con tiempo.
+- Resultados por habilidad para que el profesor sepa qué reforzar.
 
 ## Más adelante
+- Preguntas creadas con IA desde el material que sube el profesor.
 - Juego multijugador tipo "party" entre compañeros de curso (tiempo real).
 - Suscripciones mensuales y anuales.
