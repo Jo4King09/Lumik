@@ -1,8 +1,9 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { requireTeacher, text, type FormState } from "@/lib/teacher";
+import { requireStudent, requireTeacher, text, type FormState } from "@/lib/actions";
 
 export async function createUnit(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireTeacher();
@@ -57,4 +58,19 @@ export async function moveUnit(formData: FormData) {
   await supabase.from("units").update({ position: neighbor.position }).eq("id", unit.id);
   await supabase.from("units").update({ position: unit.position }).eq("id", neighbor.id);
   revalidatePath(`/cursos/${unit.course_id}`);
+}
+
+export async function joinCourse(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireStudent();
+  const code = text(formData, "code").toUpperCase().replace(/\s/g, "");
+  if (!/^[A-Z2-9]{6}$/.test(code)) return { error: "El código tiene 6 letras o números. Revísalo con tu profesor." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("join_course", { code });
+  if (error || !data) {
+    return { error: error?.message === "code_not_found" ? "No encontramos un curso con ese código." : "No pudimos unirte al curso. Intenta de nuevo." };
+  }
+
+  revalidatePath("/inicio");
+  redirect(`/cursos/${data}`);
 }

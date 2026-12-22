@@ -145,6 +145,40 @@ export type Database = {
           },
         ];
       };
+      enrollments: {
+        Row: {
+          course_id: string;
+          created_at: string;
+          student_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          created_at?: string;
+          student_id: string;
+        };
+        Update: {
+          course_id?: string;
+          created_at?: string;
+          student_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_course_id_fkey";
+            columns: ["course_id"];
+            isOneToOne: false;
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "enrollments_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -203,6 +237,55 @@ export type Database = {
           },
         ];
       };
+      submissions: {
+        Row: {
+          assignment_id: string;
+          body: string;
+          feedback: string | null;
+          grade: number | null;
+          graded_at: string | null;
+          id: string;
+          student_id: string;
+          submitted_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assignment_id: string;
+          body: string;
+          feedback?: string | null;
+          grade?: number | null;
+          graded_at?: string | null;
+          id?: string;
+          student_id: string;
+          submitted_at?: string;
+        };
+        Update: {
+          assignment_id?: string;
+          body?: string;
+          feedback?: string | null;
+          grade?: number | null;
+          graded_at?: string | null;
+          id?: string;
+          student_id?: string;
+          submitted_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "submissions_assignment_id_fkey";
+            columns: ["assignment_id"];
+            isOneToOne: false;
+            referencedRelation: "assignments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "submissions_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       units: {
         Row: {
           course_id: string;
@@ -242,7 +325,19 @@ export type Database = {
     };
     Functions: {
       generate_join_code: { Args: Record<PropertyKey, never>; Returns: string };
+      is_enrolled: { Args: { target_course: string }; Returns: boolean };
+      is_enrolled_in_subject: {
+        Args: { target_subject: string };
+        Returns: boolean;
+      };
+      is_enrolled_in_unit: { Args: { target_unit: string }; Returns: boolean };
+      join_course: { Args: { code: string }; Returns: string };
+      teaches_assignment: {
+        Args: { target_assignment: string };
+        Returns: boolean;
+      };
       teaches_course: { Args: { target_course: string }; Returns: boolean };
+      teaches_student: { Args: { target_student: string }; Returns: boolean };
       teaches_unit: { Args: { target_unit: string }; Returns: boolean };
     };
     Enums: {

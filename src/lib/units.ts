@@ -45,3 +45,13 @@ const dueFormat = new Intl.DateTimeFormat("es-CL", {
 export function formatDue(iso: string) {
   return dueFormat.format(new Date(iso));
 }
+
+/** Nota chilena con coma decimal, ej. 6,5. */
+export function formatGrade(grade: number) {
+  return grade.toFixed(1).replace(".", ",");
+}
+
+/** ¿Todavía se puede entregar? */
+export function isOpen(dueAt: string) {
+  return new Date(dueAt).getTime() > Date.now();
+}

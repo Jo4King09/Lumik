@@ -7,11 +7,11 @@ type State = { error?: string; ok?: boolean };
 /**
  * Como useActionState, pero el formulario conserva lo escrito si hay un error
  * (React lo vacía solo cuando se usa `action={...}`) y se limpia al guardar bien.
- * `prepare` permite ajustar los datos antes de enviarlos.
+ * `prepare` ajusta los datos antes de enviarlos; `reset: false` deja lo escrito al guardar.
  */
 export function useFormAction<S extends State>(
   serverAction: (prev: S, formData: FormData) => Promise<S>,
-  prepare?: (formData: FormData) => void,
+  { prepare, reset = true }: { prepare?: (formData: FormData) => void; reset?: boolean } = {},
 ) {
   const [state, action, pending] = useActionState(
     serverAction as (prev: Awaited<S>, formData: FormData) => Promise<S>,
@@ -20,8 +20,8 @@ export function useFormAction<S extends State>(
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.ok) formRef.current?.reset();
-  }, [state]);
+    if (state.ok && reset) formRef.current?.reset();
+  }, [state, reset]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
