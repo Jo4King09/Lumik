@@ -32,7 +32,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 - **Clases**: lo que arma el profesor. Materias, cursos, unidades, contenido, tareas y juegos.
 - **SIMCE**: práctica por habilidad para todos los niveles, con más énfasis en Lectura y Matemática. El alumno entra cuando quiere, aunque no tenga un profesor en Lumik. El profesor también puede enviar una práctica a su curso.
 
-Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso del alumno. Cada pregunta del banco lleva asignatura, nivel, objetivo de aprendizaje, habilidad y dificultad, y una persona la aprueba antes de que la vea un alumno.
+Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso del alumno. Cada pregunta del banco lleva asignatura, nivel, objetivo de aprendizaje, habilidad y dificultad, y se comprueba antes de que la vea un alumno: la IA la resuelve otra vez sin ver la respuesta y se descarta si no coincide. El alumno puede avisar de un error y el profesor revisa las que envía.
 
 **[propuesta]** El profesor elige si una práctica SIMCE enviada lleva nota. Lo que el alumno practica por su cuenta nunca lleva nota.
 
@@ -79,7 +79,7 @@ Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso 
 - Juego multijugador entre compañeros.
 - Suscripciones y pagos.
 - Cuentas de colegio y administrador.
-- Generar preguntas con IA dentro de la app, desde el material del profesor.
+- Generar preguntas con IA desde el material que sube el profesor.
 - Chat o foro del curso.
 - App nativa para iOS o Android.
 

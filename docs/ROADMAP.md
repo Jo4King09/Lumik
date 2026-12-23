@@ -22,7 +22,7 @@ Desde la etapa 4, Lumik tiene dos secciones que avanzan juntas: **Clases** (la m
 
 ## Etapa 4: Base común de Clases y SIMCE
 - Lista de asignaturas, niveles, objetivos de aprendizaje y habilidades.
-- Banco de preguntas compartido, donde solo se publican las preguntas aprobadas por una persona.
+- Preguntas creadas con IA (Cloudflare Workers AI, cupo gratis). La IA resuelve cada una otra vez y se descartan las que no coinciden. Lo creado se guarda en un banco para no repetirlo.
 - Menú con las secciones Clases y SIMCE.
 - Nivel de cada alumno, para mostrarle la práctica que le corresponde.
 
