@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
-import { getCurrentProfile, type Profile } from "@/lib/auth";
+import { getCurrentProfile, isReviewer, type Profile } from "@/lib/auth";
 import { SUBJECT_COLORS, isSubjectColor, subjectColor } from "@/lib/subjects";
 import { formatDue } from "@/lib/units";
 import { StudentShell } from "@/components/StudentShell";
@@ -139,10 +139,10 @@ async function StudentHome({ profile }: { profile: Profile }) {
 
 async function TeacherHome({ profile }: { profile: Profile }) {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("subjects")
-    .select("id, name, color, courses (count)")
-    .order("created_at");
+  const [{ data }, reviewer] = await Promise.all([
+    supabase.from("subjects").select("id, name, color, courses (count)").order("created_at"),
+    isReviewer(),
+  ]);
   const subjects = data ?? [];
 
   return (
@@ -157,6 +157,11 @@ async function TeacherHome({ profile }: { profile: Profile }) {
           + Crear materia
         </Link>
       </div>
+      {reviewer && (
+        <Link href="/revisar" className="mt-6 inline-block font-semibold text-night-700 underline underline-offset-4 hover:text-night-900">
+          Revisar preguntas del banco
+        </Link>
+      )}
 
       <h2 className="mt-10 mb-4 text-2xl font-extrabold">Mis materias</h2>
       {subjects.length === 0 ? (
