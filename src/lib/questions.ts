@@ -9,6 +9,10 @@ export const QUESTION_KINDS: Record<QuestionKind, string> = {
   match: "Unir parejas",
 };
 
+export function isQuestionKind(value: string): value is QuestionKind {
+  return Object.hasOwn(QUESTION_KINDS, value);
+}
+
 export const QUESTION_STATUSES: Record<QuestionStatus, { label: string; plural: string }> = {
   draft: { label: "Borrador", plural: "Por revisar" },
   approved: { label: "Aprobada", plural: "Aprobadas" },

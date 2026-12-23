@@ -373,6 +373,7 @@ export type Database = {
           grade: number;
           id: string;
           kind: Database["public"]["Enums"]["question_kind"];
+          made_by_ai: boolean;
           objective_id: string | null;
           passage_id: string | null;
           prompt: string;
@@ -390,6 +391,7 @@ export type Database = {
           grade: number;
           id?: string;
           kind: Database["public"]["Enums"]["question_kind"];
+          made_by_ai?: boolean;
           objective_id?: string | null;
           passage_id?: string | null;
           prompt: string;
@@ -406,6 +408,7 @@ export type Database = {
           grade?: number;
           id?: string;
           kind?: Database["public"]["Enums"]["question_kind"];
+          made_by_ai?: boolean;
           objective_id?: string | null;
           passage_id?: string | null;
           prompt?: string;
@@ -642,6 +645,16 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      add_ai_questions: {
+        Args: {
+          items: Json;
+          passage: Json;
+          target_difficulty: number;
+          target_grade: number;
+          target_skill: string;
+        };
+        Returns: number;
+      };
       generate_join_code: { Args: Record<PropertyKey, never>; Returns: string };
       is_enrolled: { Args: { target_course: string }; Returns: boolean };
       is_enrolled_in_subject: {

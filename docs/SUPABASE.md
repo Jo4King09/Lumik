@@ -39,3 +39,12 @@ where id = (select id from auth.users where email = 'correo@ejemplo.cl');
 ```
 
 Para quitarle el permiso, cambia `true` por `false`.
+
+## 7. Conectar la IA que crea preguntas
+Lumik usa Workers AI de Cloudflare, que tiene un cupo gratis diario.
+
+1. En [dash.cloudflare.com](https://dash.cloudflare.com) abre **Workers AI** → **Use REST API**.
+2. Crea la clave con **Create a Workers AI API Token** y copia también el **Account ID**.
+3. En Vercel → **Settings → Environment Variables** agrega `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` (Production y Preview) y vuelve a publicar.
+
+A la IA solo se le manda asignatura, nivel, habilidad, dificultad y enunciados que ya existen. **Nunca** datos de alumnos.

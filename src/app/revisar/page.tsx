@@ -18,7 +18,13 @@ export default function ReviewPage({ searchParams }: PageProps<"/revisar">) {
         ← Inicio
       </Link>
       <h1 className="mt-6 text-4xl font-extrabold md:text-5xl">Revisar preguntas</h1>
-      <p className="mt-2 max-w-2xl text-night-700">Los alumnos solo ven las preguntas que apruebes aquí.</p>
+      <p className="mt-2 max-w-2xl text-night-700">Los alumnos solo ven las preguntas aprobadas.</p>
+      <Link
+        href="/revisar/crear"
+        className="mt-6 inline-block rounded-full bg-night-900 px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5"
+      >
+        Crear preguntas con IA
+      </Link>
       <Suspense fallback={<p className="mt-8 text-night-500">Cargando preguntas…</p>}>
         <QuestionList searchParams={searchParams} />
       </Suspense>
@@ -34,7 +40,7 @@ async function QuestionList({ searchParams }: { searchParams: PageProps<"/revisa
   const supabase = await createClient();
   const { data, count } = await supabase
     .from("questions")
-    .select("id, kind, prompt, grade, learning_areas (name), skills (name)", { count: "exact" })
+    .select("id, kind, prompt, grade, made_by_ai, learning_areas (name), skills (name)", { count: "exact" })
     .eq("status", status)
     .order("created_at")
     .order("grade")
@@ -66,7 +72,7 @@ async function QuestionList({ searchParams }: { searchParams: PageProps<"/revisa
             <li key={q.id}>
               <Link href={`/revisar/${q.id}`} className="block py-5 transition hover:bg-night-100/40">
                 <p className="text-sm text-night-500">
-                  {[GRADES[q.grade - 1], q.learning_areas?.name, q.skills?.name, QUESTION_KINDS[q.kind]]
+                  {[GRADES[q.grade - 1], q.learning_areas?.name, q.skills?.name, QUESTION_KINDS[q.kind], q.made_by_ai && "Creada con IA"]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
