@@ -476,6 +476,7 @@ export type Database = {
         Row: {
           created_at: string;
           full_name: string;
+          grade: number | null;
           id: string;
           role: Database["public"]["Enums"]["user_role"];
         };
@@ -483,16 +484,26 @@ export type Database = {
         Insert: {
           created_at?: string;
           full_name: string;
+          grade?: number | null;
           id: string;
           role: Database["public"]["Enums"]["user_role"];
         };
         Update: {
           created_at?: string;
           full_name?: string;
+          grade?: number | null;
           id?: string;
           role?: Database["public"]["Enums"]["user_role"];
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "profiles_grade_fkey";
+            columns: ["grade"];
+            isOneToOne: false;
+            referencedRelation: "grades";
+            referencedColumns: ["number"];
+          },
+        ];
       };
       skills: {
         Row: {
