@@ -30,7 +30,7 @@ export function useFormAction<S extends State>(
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
     setPrepareError(null);
     if (prepare) {
       setPreparing(true);

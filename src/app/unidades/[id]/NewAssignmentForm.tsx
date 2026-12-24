@@ -5,6 +5,7 @@ import { FormError } from "@/components/FormError";
 import { FormField } from "@/components/FormField";
 import { FileInput } from "@/components/FileInput";
 import { IMAGE_TYPES, PDF_TYPES } from "@/lib/files";
+import { dueToUtc } from "@/lib/units";
 import { uploadFile } from "@/lib/uploadFile";
 import { createAssignment } from "../actions";
 
@@ -46,12 +47,6 @@ export function NewAssignmentForm({ unitId }: { unitId: string }) {
 }
 
 function prepare(formData: FormData) {
-  toUtc(formData);
+  dueToUtc(formData);
   return uploadFile(formData);
-}
-
-/** La fecha se elige en la hora del navegador y se envía en formato ISO (UTC). */
-function toUtc(formData: FormData) {
-  const local = formData.get("due_local");
-  if (typeof local === "string" && local) formData.set("due_at", new Date(local).toISOString());
 }

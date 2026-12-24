@@ -11,7 +11,7 @@ export async function StudentCourse({ id }: { id: string }) {
   const supabase = await createClient();
   const { data: course } = await supabase
     .from("courses")
-    .select("id, name, grade, subjects (name, color), units (id, title, position, contents (count), assignments (id, due_at, submissions (id)))")
+    .select("id, name, grade, subjects (name, color), units (id, title, position, contents (count), assignments (id, due_at, submissions (id)), activities (id, due_at, activity_attempts (score)))")
     .eq("id", id)
     .order("position", { referencedTable: "units" })
     .maybeSingle();
@@ -42,7 +42,10 @@ export async function StudentCourse({ id }: { id: string }) {
           {units.map((unit, index) => {
             const contents = unit.contents?.[0]?.count ?? 0;
             const tasks = unit.assignments ?? [];
-            const pending = tasks.filter((t) => isOpen(t.due_at) && (t.submissions ?? []).length === 0).length;
+            const activities = unit.activities ?? [];
+            const pending =
+              tasks.filter((t) => isOpen(t.due_at) && (t.submissions ?? []).length === 0).length +
+              activities.filter((a) => isOpen(a.due_at) && (a.activity_attempts ?? []).length === 0).length;
             return (
               <li key={unit.id} className="relative">
                 <Link href={`/unidades/${unit.id}`} className="group flex items-center gap-5">
@@ -54,7 +57,7 @@ export async function StudentCourse({ id }: { id: string }) {
                     <span className="block truncate font-display text-xl font-extrabold">{unit.title}</span>
                     <span className="mt-0.5 block text-sm text-night-200">
                       {contents} {contents === 1 ? "contenido" : "contenidos"}
-                      {pending > 0 && <span className="text-glow-300"> · {pending} {pending === 1 ? "tarea pendiente" : "tareas pendientes"}</span>}
+                      {pending > 0 && <span className="text-glow-300"> · {pending} {pending === 1 ? "pendiente" : "pendientes"}</span>}
                     </span>
                   </span>
                 </Link>

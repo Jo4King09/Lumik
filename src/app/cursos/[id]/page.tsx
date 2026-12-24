@@ -8,6 +8,8 @@ import { TeacherShell } from "@/components/TeacherShell";
 import { createClient } from "@/lib/supabase/server";
 import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
 import { getCurrentProfile } from "@/lib/auth";
+import { ActivityList } from "@/app/actividades/ActivityList";
+import { NewActivityForm } from "@/app/actividades/NewActivityForm";
 import { moveUnit } from "../actions";
 import { NewUnitForm } from "./NewUnitForm";
 import { StudentCourse } from "./StudentCourse";
@@ -39,7 +41,7 @@ async function CourseDetail({ id }: { id: string }) {
   const { data: course } = await supabase
     .from("courses")
     .select(
-      "id, name, grade, join_code, subjects (id, name, color), units (id, title, position, contents (count), assignments (count)), enrollments (created_at, profiles (full_name))",
+      "id, name, grade, join_code, subjects (id, name, color), units (id, title, position, contents (count), assignments (count), activities (id, title, due_at, published_at, activity_attempts (count))), enrollments (created_at, profiles (full_name))",
     )
     .eq("id", id)
     .order("position", { referencedTable: "units" })
@@ -49,6 +51,9 @@ async function CourseDetail({ id }: { id: string }) {
   const subject = course.subjects;
   const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
   const units = course.units ?? [];
+  const activities = units
+    .flatMap((unit) => unit.activities ?? [])
+    .sort((a, b) => b.due_at.localeCompare(a.due_at));
   const students = (course.enrollments ?? [])
     .map((e) => e.profiles?.full_name ?? "")
     .filter(Boolean)
@@ -79,7 +84,7 @@ async function CourseDetail({ id }: { id: string }) {
 
       <h2 className="mt-12 text-2xl font-extrabold">Unidades</h2>
       <p className="mt-1 mb-6 text-night-700">
-        Cada unidad es una constelación: junta ahí el contenido, las tareas y, más adelante, las preguntas de los juegos.
+        Cada unidad es una constelación: junta ahí el contenido, las tareas y las actividades.
       </p>
 
       {units.length === 0 ? (
@@ -91,6 +96,7 @@ async function CourseDetail({ id }: { id: string }) {
           {units.map((unit, index) => {
             const contents = unit.contents?.[0]?.count ?? 0;
             const tasks = unit.assignments?.[0]?.count ?? 0;
+            const activities = unit.activities?.length ?? 0;
             return (
               <li key={unit.id} className="relative flex items-center gap-4">
                 <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-night-900 text-glow-400 shadow-[0_0_0_5px_var(--color-paper)]">
@@ -101,7 +107,8 @@ async function CourseDetail({ id }: { id: string }) {
                     <p className="text-xs font-semibold tracking-[0.12em] text-night-500 uppercase">Unidad {index + 1}</p>
                     <p className="truncate font-display text-xl font-extrabold">{unit.title}</p>
                     <p className="text-sm text-night-500">
-                      {contents} {contents === 1 ? "contenido" : "contenidos"} · {tasks} {tasks === 1 ? "tarea" : "tareas"}
+                      {contents} {contents === 1 ? "contenido" : "contenidos"} · {tasks} {tasks === 1 ? "tarea" : "tareas"} · {activities}{" "}
+                      {activities === 1 ? "actividad" : "actividades"}
                     </p>
                   </Link>
                   <div className="flex shrink-0 flex-col gap-1">
@@ -116,6 +123,17 @@ async function CourseDetail({ id }: { id: string }) {
       )}
 
       <NewUnitForm courseId={course.id} />
+
+      {units.length > 0 && (
+        <section aria-labelledby="actividades" className="mt-14">
+          <h2 id="actividades" className="text-2xl font-extrabold">Actividades</h2>
+          <p className="mt-1 mb-6 text-night-700">
+            Preguntas con un plazo. Las creas con IA, las revisas y tus alumnos las responden aquí mismo.
+          </p>
+          <ActivityList activities={activities} />
+          <NewActivityForm units={units} />
+        </section>
+      )}
 
       <h2 className="mt-14 text-2xl font-extrabold">Alumnos ({students.length})</h2>
       {students.length === 0 ? (

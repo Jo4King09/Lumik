@@ -22,13 +22,13 @@ Desde la etapa 4, Lumik tiene dos secciones que avanzan juntas: **Clases** (la m
 
 ## Etapa 4: Base común de Clases y SIMCE
 - Lista de asignaturas, niveles, objetivos de aprendizaje y habilidades.
-- Banco de preguntas compartido, donde solo se publican las preguntas aprobadas por una persona.
+- Preguntas creadas con IA (Cloudflare Workers AI, cupo gratis). La IA resuelve cada una otra vez y se descartan las que no coinciden. El profesor las crea dentro de una **actividad** de su curso, con un plazo; los alumnos responden y al vencer el plazo hay una revisión.
 - Menú con las secciones Clases y SIMCE.
 - Nivel de cada alumno, para mostrarle la práctica que le corresponde.
 
 ## Etapa 5: Practicar
 - Lecciones cortas estilo Duolingo, en Clases y en SIMCE.
-- El profesor crea preguntas para sus unidades.
+- Práctica SIMCE libre: como no hay un profesor que arme la actividad, la IA crea las preguntas cuando el alumno practica.
 - El profesor envía prácticas SIMCE a su curso y elige si llevan nota.
 
 ## Etapa 6: Contenido para todo el colegio

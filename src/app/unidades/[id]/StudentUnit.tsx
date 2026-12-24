@@ -14,11 +14,12 @@ export async function StudentUnit({ id }: { id: string }) {
   const { data: unit } = await supabase
     .from("units")
     .select(
-      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (body, submitted_at, grade, feedback))",
+      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (body, submitted_at, grade, feedback)), activities (id, title, due_at, activity_attempts (score, total))",
     )
     .eq("id", id)
     .order("created_at", { referencedTable: "contents" })
     .order("due_at", { referencedTable: "assignments" })
+    .order("due_at", { referencedTable: "activities" })
     .maybeSingle();
   if (!unit || !unit.courses) notFound();
 
@@ -26,6 +27,7 @@ export async function StudentUnit({ id }: { id: string }) {
   const color = subjectColor(course.subjects?.color);
   const contents = unit.contents ?? [];
   const assignments = unit.assignments ?? [];
+  const activities = unit.activities ?? [];
 
   return (
     <StudentShell>
@@ -59,6 +61,37 @@ export async function StudentUnit({ id }: { id: string }) {
             </ul>
           )}
         </section>
+
+        <div className="space-y-10">
+        {activities.length > 0 && (
+          <section aria-labelledby="actividades">
+            <h2 id="actividades" className="mb-4 text-2xl font-extrabold">Actividades</h2>
+            <ul className="space-y-4">
+              {activities.map((activity) => {
+                const attempt = activity.activity_attempts?.[0];
+                const open = isOpen(activity.due_at);
+                return (
+                  <li key={activity.id}>
+                    <Link
+                      href={`/actividades/${activity.id}`}
+                      className="block rounded-[24px] bg-white/5 p-6 shadow-rim transition hover:bg-white/10"
+                    >
+                      <h3 className="font-display text-xl font-extrabold">{activity.title}</h3>
+                      <p className="mt-2 text-sm text-glow-300">Plazo: {formatDue(activity.due_at)}</p>
+                      <p className="mt-3 font-semibold">
+                        {attempt
+                          ? `${attempt.score} de ${attempt.total} correctas`
+                          : open
+                            ? "Responder →"
+                            : "Ver las respuestas →"}
+                      </p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="tareas">
           <h2 id="tareas" className="mb-4 text-2xl font-extrabold">Tareas</h2>
@@ -103,6 +136,7 @@ export async function StudentUnit({ id }: { id: string }) {
             </ul>
           )}
         </section>
+        </div>
       </div>
     </StudentShell>
   );
