@@ -6,8 +6,6 @@ import { createClient } from "@/lib/supabase/server";
 import { GRADES, isSubjectColor } from "@/lib/subjects";
 import { requireTeacher, text, type FormState } from "@/lib/actions";
 
-export type { FormState };
-
 export async function createSubject(_prev: FormState, formData: FormData): Promise<FormState> {
   const profile = await requireTeacher();
   const name = text(formData, "name");

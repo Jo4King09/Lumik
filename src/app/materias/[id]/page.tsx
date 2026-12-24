@@ -6,7 +6,7 @@ import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getLearningAreas } from "@/lib/learningAreas";
-import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
+import { subjectColor } from "@/lib/subjects";
 import { CopyCode } from "@/components/CopyCode";
 import { NewCourseForm } from "./NewCourseForm";
 import { SubjectAreaForm } from "./SubjectAreaForm";
@@ -40,7 +40,7 @@ async function SubjectDetail({ params }: { params: Promise<{ id: string }> }) {
     .maybeSingle();
   if (!subject) notFound();
 
-  const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
+  const color = subjectColor(subject.color);
   const courses = subject.courses ?? [];
 
   return (

@@ -17,7 +17,7 @@ export type QuestionRequest = {
   avoid: string[];
 };
 
-export type AiQuestion = { kind: QuestionKind; prompt: string; content: Json; answer: Json; explanation: string };
+type AiQuestion = { kind: QuestionKind; prompt: string; content: Json; answer: Json; explanation: string };
 export type AiQuestionSet = { passage: { title: string; body: string } | null; items: AiQuestion[]; discarded: number };
 
 const WRITER = `Eres un profesor chileno que escribe preguntas de práctica para estudiantes de 6 a 18 años, según el currículum de Chile.
