@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile, type Profile } from "@/lib/auth";
-import { SUBJECT_COLORS, isSubjectColor, subjectColor } from "@/lib/subjects";
+import { subjectColor } from "@/lib/subjects";
 import { formatDue } from "@/lib/units";
 import { StudentShell } from "@/components/StudentShell";
 import { JoinCourseForm } from "./JoinCourseForm";
@@ -184,7 +184,7 @@ async function TeacherHome({ profile }: { profile: Profile }) {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {subjects.map((subject) => {
-            const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
+            const color = subjectColor(subject.color);
             const count = subject.courses?.[0]?.count ?? 0;
             return (
               <li key={subject.id}>

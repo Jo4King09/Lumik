@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { TeacherShell } from "@/components/TeacherShell";
 import { FileLink } from "@/components/FileLink";
 import { createClient } from "@/lib/supabase/server";
-import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
+import { subjectColor } from "@/lib/subjects";
 import { getCurrentProfile } from "@/lib/auth";
 import { formatDue } from "@/lib/units";
 import { CONTENT_LABEL, ContentBody } from "@/components/ContentBody";
@@ -55,8 +55,7 @@ async function UnitDetail({ id }: { id: string }) {
   if (!unit || !unit.courses) notFound();
 
   const course = unit.courses;
-  const subjectColor = course.subjects?.color ?? "blue";
-  const color = SUBJECT_COLORS[isSubjectColor(subjectColor) ? subjectColor : "blue"];
+  const color = subjectColor(course.subjects?.color);
   const contents = unit.contents ?? [];
   const assignments = unit.assignments ?? [];
 

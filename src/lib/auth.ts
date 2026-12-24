@@ -2,7 +2,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type Role = "teacher" | "student";
+type Role = "teacher" | "student";
 export type Profile = { id: string; fullName: string; role: Role };
 
 /** Devuelve el perfil de quien inició sesión, o lo manda a ingresar. */

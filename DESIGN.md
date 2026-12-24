@@ -13,7 +13,7 @@ Lo que hace a Lumik propio (y distinto de otras apps de aprendizaje):
 - **Vocabulario propio**: "encender" una lección, "noches encendidas" (racha), "tu luz" (estrellas acumuladas), "Mi cielo" (inicio).
 
 ## Mascota: Lumi
-Luciérnaga lila de perfil, volando, con el farol de la cola encendido y una estela de puntos de luz (`design/lumi.svg`). Mira hacia adelante, hacia el camino. Acompaña al alumno: saluda, celebra y anima. Nunca regaña. Versión provisional; se puede reemplazar por una ilustración profesional manteniendo esta idea.
+Luciérnaga lila de perfil, volando, con el farol de la cola encendido y una estela de puntos de luz (`public/lumi.svg`). Mira hacia adelante, hacia el camino. Acompaña al alumno: saluda, celebra y anima. Nunca regaña. Versión provisional; se puede reemplazar por una ilustración profesional manteniendo esta idea.
 - Básica (1° a 6°): Lumi aparece en inicio, lecciones y resultados.
 - Media (7° a 4° medio): Lumi solo en celebraciones y estados vacíos.
 

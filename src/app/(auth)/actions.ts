@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { text } from "@/lib/actions";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthState = {
@@ -21,11 +22,6 @@ const ERRORS: Record<string, string> = {
 
 function message(code?: string) {
   return (code && ERRORS[code]) ?? "Algo salió mal. Intenta de nuevo.";
-}
-
-function text(formData: FormData, key: string) {
-  const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
 }
 
 export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {

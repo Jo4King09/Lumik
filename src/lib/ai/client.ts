@@ -6,7 +6,7 @@ const MODEL = "@cf/openai/gpt-oss-120b";
 
 export class AiError extends Error {}
 
-export function isAiConfigured() {
+function isAiConfigured() {
   return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
 }
 

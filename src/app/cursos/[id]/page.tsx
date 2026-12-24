@@ -6,7 +6,7 @@ import { CopyCode } from "@/components/CopyCode";
 import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
 import { createClient } from "@/lib/supabase/server";
-import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
+import { subjectColor } from "@/lib/subjects";
 import { getCurrentProfile } from "@/lib/auth";
 import { ActivityList } from "@/app/actividades/ActivityList";
 import { NewActivityForm } from "@/app/actividades/NewActivityForm";
@@ -49,7 +49,7 @@ async function CourseDetail({ id }: { id: string }) {
   if (!course || !course.subjects) notFound();
 
   const subject = course.subjects;
-  const color = SUBJECT_COLORS[isSubjectColor(subject.color) ? subject.color : "blue"];
+  const color = subjectColor(subject.color);
   const units = course.units ?? [];
   const activities = units
     .flatMap((unit) => unit.activities ?? [])
