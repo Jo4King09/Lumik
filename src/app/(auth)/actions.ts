@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { text } from "@/lib/actions";
+import { parseGrade } from "@/lib/subjects";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthState = {
@@ -36,6 +37,9 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (password.length < 8) return { error: "La contraseña debe tener al menos 8 caracteres." };
   if (role !== "teacher" && role !== "student") return { error: "Elige si eres alumno o profesor." };
 
+  const grade = role === "student" ? parseGrade(text(formData, "grade")) : null;
+  if (role === "student" && !grade) return { error: "Elige en qué nivel estás." };
+
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? "https";
@@ -45,7 +49,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
     email,
     password,
     options: {
-      data: { full_name: fullName, role },
+      data: { full_name: fullName, role, ...(grade && { grade }) },
       emailRedirectTo: `${proto}://${host}/auth/callback`,
     },
   });

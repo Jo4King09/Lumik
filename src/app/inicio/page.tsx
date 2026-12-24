@@ -5,9 +5,10 @@ import { Suspense } from "react";
 import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
 import { getCurrentProfile, type Profile } from "@/lib/auth";
-import { subjectColor } from "@/lib/subjects";
+import { GRADES, subjectColor } from "@/lib/subjects";
 import { formatDue } from "@/lib/units";
 import { StudentShell } from "@/components/StudentShell";
+import { GradeForm } from "./GradeForm";
 import { JoinCourseForm } from "./JoinCourseForm";
 import { createClient } from "@/lib/supabase/server";
 
@@ -44,7 +45,7 @@ function Loading() {
 async function StudentHome({ profile }: { profile: Profile }) {
   const supabase = await createClient();
   const now = new Date().toISOString();
-  const [{ data: enrollments }, { data: tasks }, { data: activities }] = await Promise.all([
+  const [{ data: enrollments }, { data: tasks }, { data: activities }, { data: level }] = await Promise.all([
     supabase
       .from("enrollments")
       .select("courses (id, name, grade, subjects (name, color))")
@@ -62,8 +63,11 @@ async function StudentHome({ profile }: { profile: Profile }) {
       .gt("due_at", now)
       .order("due_at")
       .limit(20),
+    supabase.from("profiles").select("grade").eq("id", profile.id).maybeSingle(),
   ]);
   const courses = (enrollments ?? []).flatMap((e) => (e.courses ? [e.courses] : []));
+  // Si aún no elige su nivel, se le propone el de su curso.
+  const courseGrade = GRADES.findIndex((name) => name === courses[0]?.grade) + 1;
   const pending = [
     ...(tasks ?? [])
       .filter((t) => (t.submissions ?? []).length === 0)
@@ -85,7 +89,27 @@ async function StudentHome({ profile }: { profile: Profile }) {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      {level && (
+        <div className="mt-8">
+          {level.grade ? (
+            <details>
+              <summary className="cursor-pointer text-night-200">
+                Tu nivel: <strong className="text-white">{GRADES[level.grade - 1]}</strong>
+                <span className="ml-2 underline underline-offset-4">Cambiar</span>
+              </summary>
+              <GradeForm key={level.grade} grade={level.grade} />
+            </details>
+          ) : (
+            <section aria-labelledby="nivel" className="rounded-[28px] bg-white/5 p-6 shadow-rim md:p-7">
+              <h2 id="nivel" className="text-2xl font-extrabold">¿En qué nivel estás?</h2>
+              <p className="mt-1 text-night-200">Así te mostraremos la práctica que te corresponde.</p>
+              <GradeForm grade={courseGrade || null} />
+            </section>
+          )}
+        </div>
+      )}
+
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="mis-cursos">
           <h2 id="mis-cursos" className="mb-4 text-2xl font-extrabold">Mis cursos</h2>
           {courses.length === 0 ? (

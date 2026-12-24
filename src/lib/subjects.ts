@@ -20,6 +20,12 @@ export const GRADES = [
   "7° básico", "8° básico", "1° medio", "2° medio", "3° medio", "4° medio",
 ] as const;
 
+/** Lee un nivel (1 a 12) de un formulario. */
+export function parseGrade(value: string): number | null {
+  const grade = Number(value);
+  return GRADES[grade - 1] ? grade : null;
+}
+
 /** Colores de una materia a partir de lo que viene de la base de datos. */
 export function subjectColor(value?: string | null) {
   return SUBJECT_COLORS[value && isSubjectColor(value) ? value : "blue"];

@@ -51,7 +51,7 @@ Las dos usan los mismos tipos de pregunta, los mismos juegos y el mismo progreso
 
 ## Lo que hace el alumno
 
-1. **Unirse a un curso** con el código del profesor.
+1. **Elegir su nivel** (1° básico a 4° medio) al registrarse, y cambiarlo al pasar de curso. Después, **unirse a un curso** con el código del profesor.
 2. **Inicio**: sus cursos, tareas pendientes ordenadas por fecha, su racha y sus puntos.
 3. **Ver el contenido** de cada unidad.
 4. **Entregar tareas** con texto o archivo, antes de la fecha. Ve su nota y el comentario.
