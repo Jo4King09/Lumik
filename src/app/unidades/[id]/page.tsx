@@ -9,6 +9,8 @@ import { SUBJECT_COLORS, isSubjectColor } from "@/lib/subjects";
 import { getCurrentProfile } from "@/lib/auth";
 import { formatDue } from "@/lib/units";
 import { CONTENT_LABEL, ContentBody } from "@/components/ContentBody";
+import { ActivityList } from "@/app/actividades/ActivityList";
+import { NewActivityForm } from "@/app/actividades/NewActivityForm";
 import { deleteAssignment, deleteContent } from "../actions";
 import { NewAssignmentForm } from "./NewAssignmentForm";
 import { NewContentForm } from "./NewContentForm";
@@ -43,11 +45,12 @@ async function UnitDetail({ id }: { id: string }) {
   const { data: unit } = await supabase
     .from("units")
     .select(
-      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (count))",
+      "id, title, courses (id, name, subjects (name, color)), contents (id, kind, title, body, url, file_path, file_name, created_at), assignments (id, title, instructions, due_at, file_path, file_name, submissions (count)), activities (id, title, due_at, published_at, activity_attempts (count))",
     )
     .eq("id", id)
     .order("created_at", { referencedTable: "contents" })
     .order("due_at", { referencedTable: "assignments" })
+    .order("due_at", { referencedTable: "activities", ascending: false })
     .maybeSingle();
   if (!unit || !unit.courses) notFound();
 
@@ -100,6 +103,13 @@ async function UnitDetail({ id }: { id: string }) {
           <NewContentForm unitId={unit.id} />
         </section>
 
+        <div className="space-y-12">
+        <section aria-labelledby="actividades">
+          <h2 id="actividades" className="mb-4 text-2xl font-extrabold">Actividades</h2>
+          <ActivityList activities={unit.activities ?? []} />
+          <NewActivityForm units={[unit]} />
+        </section>
+
         <section aria-labelledby="tareas">
           <h2 id="tareas" className="mb-4 text-2xl font-extrabold">Tareas</h2>
           {assignments.length === 0 ? (
@@ -131,6 +141,7 @@ async function UnitDetail({ id }: { id: string }) {
           )}
           <NewAssignmentForm unitId={unit.id} />
         </section>
+        </div>
       </div>
     </>
   );

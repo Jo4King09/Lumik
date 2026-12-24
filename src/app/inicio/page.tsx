@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Star } from "@/components/Star";
 import { TeacherShell } from "@/components/TeacherShell";
-import { getCurrentProfile, isReviewer, type Profile } from "@/lib/auth";
+import { getCurrentProfile, type Profile } from "@/lib/auth";
 import { SUBJECT_COLORS, isSubjectColor, subjectColor } from "@/lib/subjects";
 import { formatDue } from "@/lib/units";
 import { StudentShell } from "@/components/StudentShell";
@@ -43,7 +43,8 @@ function Loading() {
 
 async function StudentHome({ profile }: { profile: Profile }) {
   const supabase = await createClient();
-  const [{ data: enrollments }, { data: tasks }] = await Promise.all([
+  const now = new Date().toISOString();
+  const [{ data: enrollments }, { data: tasks }, { data: activities }] = await Promise.all([
     supabase
       .from("enrollments")
       .select("courses (id, name, grade, subjects (name, color))")
@@ -52,12 +53,27 @@ async function StudentHome({ profile }: { profile: Profile }) {
     supabase
       .from("assignments")
       .select("id, title, due_at, units (id, title, courses (name, subjects (name, color))), submissions (id)")
-      .gt("due_at", new Date().toISOString())
+      .gt("due_at", now)
+      .order("due_at")
+      .limit(20),
+    supabase
+      .from("activities")
+      .select("id, title, due_at, units (title, courses (subjects (name))), activity_attempts (score)")
+      .gt("due_at", now)
       .order("due_at")
       .limit(20),
   ]);
   const courses = (enrollments ?? []).flatMap((e) => (e.courses ? [e.courses] : []));
-  const pending = (tasks ?? []).filter((t) => (t.submissions ?? []).length === 0).slice(0, 5);
+  const pending = [
+    ...(tasks ?? [])
+      .filter((t) => (t.submissions ?? []).length === 0)
+      .map((t) => ({ ...t, href: `/unidades/${t.units?.id}#tarea-${t.id}` })),
+    ...(activities ?? [])
+      .filter((a) => (a.activity_attempts ?? []).length === 0)
+      .map((a) => ({ ...a, href: `/actividades/${a.id}` })),
+  ]
+    .sort((a, b) => a.due_at.localeCompare(b.due_at))
+    .slice(0, 5);
 
   return (
     <StudentShell>
@@ -108,17 +124,17 @@ async function StudentHome({ profile }: { profile: Profile }) {
         </section>
 
         <section aria-labelledby="pendientes">
-          <h2 id="pendientes" className="mb-4 text-2xl font-extrabold">Tareas pendientes</h2>
+          <h2 id="pendientes" className="mb-4 text-2xl font-extrabold">Pendientes</h2>
           {pending.length === 0 ? (
             <p className="rounded-[24px] bg-white/5 px-6 py-5 text-night-200 shadow-rim">
-              {courses.length === 0 ? "Aquí verás tus tareas cuando te unas a un curso." : "¡Estás al día! No tienes tareas pendientes."}
+              {courses.length === 0 ? "Aquí verás tus tareas cuando te unas a un curso." : "¡Estás al día! No tienes nada pendiente."}
             </p>
           ) : (
             <ul className="space-y-3">
               {pending.map((task) => (
                 <li key={task.id}>
                   <Link
-                    href={`/unidades/${task.units?.id}#tarea-${task.id}`}
+                    href={task.href}
                     className="block rounded-[22px] bg-white/5 p-5 shadow-rim transition hover:bg-white/10"
                   >
                     <p className="text-xs font-semibold tracking-[0.12em] text-night-200 uppercase">
@@ -139,10 +155,10 @@ async function StudentHome({ profile }: { profile: Profile }) {
 
 async function TeacherHome({ profile }: { profile: Profile }) {
   const supabase = await createClient();
-  const [{ data }, reviewer] = await Promise.all([
-    supabase.from("subjects").select("id, name, color, courses (count)").order("created_at"),
-    isReviewer(),
-  ]);
+  const { data } = await supabase
+    .from("subjects")
+    .select("id, name, color, courses (count)")
+    .order("created_at");
   const subjects = data ?? [];
 
   return (
@@ -157,11 +173,6 @@ async function TeacherHome({ profile }: { profile: Profile }) {
           + Crear materia
         </Link>
       </div>
-      {reviewer && (
-        <Link href="/revisar" className="mt-6 inline-block font-semibold text-night-700 underline underline-offset-4 hover:text-night-900">
-          Revisar preguntas del banco
-        </Link>
-      )}
 
       <h2 className="mt-10 mb-4 text-2xl font-extrabold">Mis materias</h2>
       {subjects.length === 0 ? (

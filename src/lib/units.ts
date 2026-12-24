@@ -48,6 +48,12 @@ export function formatDue(iso: string) {
   return dueFormat.format(new Date(iso));
 }
 
+/** La fecha se elige en la hora del navegador y se envía en formato ISO (UTC). */
+export function dueToUtc(formData: FormData) {
+  const local = formData.get("due_local");
+  if (typeof local === "string" && local) formData.set("due_at", new Date(local).toISOString());
+}
+
 /** Nota chilena con coma decimal, ej. 6,5. */
 export function formatGrade(grade: number) {
   return grade.toFixed(1).replace(".", ",");

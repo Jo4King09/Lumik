@@ -30,21 +30,11 @@ Nunca compartas la *secret key*: no la necesitamos en la app.
 ## 5. Volver a publicar
 Las variables nuevas solo se aplican a publicaciones nuevas. Basta con un nuevo commit en la rama, o en Vercel: **Deployments → ⋯ → Redeploy** (sin marcar "Use existing Build Cache").
 
-## 6. Nombrar a quienes revisan preguntas
-Las preguntas del banco llegan a los alumnos solo cuando un revisor las aprueba en la página **/revisar**. Para nombrar a alguien que ya tiene cuenta en Lumik, corre esto en **SQL Editor** con su correo:
-
-```sql
-update public.profiles set is_reviewer = true
-where id = (select id from auth.users where email = 'correo@ejemplo.cl');
-```
-
-Para quitarle el permiso, cambia `true` por `false`.
-
-## 7. Conectar la IA que crea preguntas
+## 6. Conectar la IA que crea preguntas
 Lumik usa Workers AI de Cloudflare, que tiene un cupo gratis diario.
 
 1. En [dash.cloudflare.com](https://dash.cloudflare.com) abre **Workers AI** → **Use REST API**.
 2. Crea la clave con **Create a Workers AI API Token** y copia también el **Account ID**.
 3. En Vercel → **Settings → Environment Variables** agrega `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` (Production y Preview) y vuelve a publicar.
 
-A la IA solo se le manda asignatura, nivel, habilidad, dificultad y enunciados que ya existen. **Nunca** datos de alumnos.
+A la IA solo se le manda asignatura, nivel, habilidad, dificultad, el tema que escribe el profesor y enunciados que ya existen. **Nunca** datos de alumnos.

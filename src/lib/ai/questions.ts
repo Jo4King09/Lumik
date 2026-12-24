@@ -4,10 +4,13 @@ import type { Json } from "@/lib/supabase/database.types";
 import { askForJson } from "./client";
 
 export type QuestionRequest = {
-  areaCode: string;
   area: string;
   grade: string;
-  skill: string;
+  skill?: string;
+  /** Lo que pide el profesor, con sus palabras. */
+  topic?: string;
+  /** Crear también una lectura, y que todas las preguntas salgan de ella. */
+  withPassage: boolean;
   difficulty: string;
   count: number;
   /** Enunciados que ya existen, para que no los repita. */
@@ -90,8 +93,14 @@ function sameAnswer(question: AiQuestion, given: unknown): boolean {
  * Solo devuelve las que coinciden.
  */
 export async function createQuestions(request: QuestionRequest): Promise<AiQuestionSet> {
-  const needsPassage = request.areaCode === "language";
-  const level = `Nivel: ${request.grade}. Asignatura: ${request.area}. Habilidad: ${request.skill}. Dificultad: ${request.difficulty}.`;
+  const needsPassage = request.withPassage;
+  const level = [
+    `Nivel: ${request.grade}.`,
+    `Asignatura: ${request.area}.`,
+    request.skill && `Habilidad: ${request.skill}.`,
+    request.topic && `Tema: ${request.topic}.`,
+    `Dificultad: ${request.difficulty}.`,
+  ].filter(Boolean).join(" ");
 
   const written = await askForJson(
     WRITER,

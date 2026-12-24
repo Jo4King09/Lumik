@@ -32,7 +32,7 @@ Materia (ej. Matemáticas)            ← la crea un profesor
 - **Clases**: lo que arma el profesor. Materias, cursos, unidades, contenido, tareas y juegos.
 - **SIMCE**: práctica por habilidad para todos los niveles, con más énfasis en Lectura y Matemática. El alumno entra cuando quiere, aunque no tenga un profesor en Lumik. El profesor también puede enviar una práctica a su curso.
 
-Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso del alumno. Cada pregunta del banco lleva asignatura, nivel, objetivo de aprendizaje, habilidad y dificultad, y se comprueba antes de que la vea un alumno: la IA la resuelve otra vez sin ver la respuesta y se descarta si no coincide. El alumno puede avisar de un error y el profesor revisa las que envía.
+Las dos usan los mismos tipos de pregunta, los mismos juegos y el mismo progreso del alumno. No hay un banco fijo de preguntas: la IA las crea para cada actividad o práctica. Cada una se comprueba antes de que la vea un alumno: la IA la resuelve otra vez sin ver la respuesta y se descarta si no coincide. El alumno puede avisar de un error y el profesor revisa las que envía.
 
 **[propuesta]** El profesor elige si una práctica SIMCE enviada lleva nota. Lo que el alumno practica por su cuenta nunca lleva nota.
 
@@ -43,7 +43,7 @@ Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso 
 3. **Crear unidades** dentro del curso y ordenarlas.
 4. **Subir contenido** a una unidad: texto con formato, imágenes, PDF y enlaces de video (YouTube).
 5. **Crear tareas**: título, instrucciones, archivo opcional y fecha de entrega. Revisa las entregas y pone **nota de 1,0 a 7,0** con un comentario.
-6. **Crear preguntas** para los juegos de una unidad, de 3 tipos:
+6. **Crear actividades** en una unidad: título, plazo y preguntas creadas con IA para la asignatura y el nivel del curso. Las corrige o borra antes de publicar, y al vencer el plazo ve una revisión por alumno y por pregunta. Hay 3 tipos:
    - **Elegir la respuesta**: pregunta con 2 a 4 opciones y una correcta.
    - **Completar**: frase con un espacio en blanco y la respuesta correcta.
    - **Unir parejas**: de 3 a 5 pares (ej. país y capital).
@@ -55,7 +55,8 @@ Las dos usan el mismo banco de preguntas, los mismos juegos y el mismo progreso 
 2. **Inicio**: sus cursos, tareas pendientes ordenadas por fecha, su racha y sus puntos.
 3. **Ver el contenido** de cada unidad.
 4. **Entregar tareas** con texto o archivo, antes de la fecha. Ve su nota y el comentario.
-5. **Jugar lecciones** de una unidad (ver abajo).
+5. **Responder actividades** una vez, dentro del plazo. Ve su puntaje al enviar y las respuestas correctas cuando vence el plazo.
+6. **Jugar lecciones** de una unidad (ver abajo).
 
 ## Cómo funcionan los juegos
 

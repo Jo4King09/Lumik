@@ -12,7 +12,7 @@ export function isAiConfigured() {
 
 /** Le pide algo a la IA y devuelve el objeto JSON de su respuesta. */
 export async function askForJson(instructions: string, request: string): Promise<unknown> {
-  if (!isAiConfigured()) throw new AiError("Falta configurar la IA en Vercel (ver docs/SUPABASE.md, paso 7).");
+  if (!isAiConfigured()) throw new AiError("Falta configurar la IA en Vercel (ver docs/SUPABASE.md, paso 6).");
 
   let response: Response;
   try {

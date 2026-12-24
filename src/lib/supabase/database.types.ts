@@ -34,6 +34,191 @@ export type Database = {
   };
   public: {
     Tables: {
+      activities: {
+        Row: {
+          created_at: string;
+          due_at: string;
+          id: string;
+          published_at: string | null;
+          title: string;
+          unit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          due_at: string;
+          id?: string;
+          published_at?: string | null;
+          title: string;
+          unit_id: string;
+        };
+        Update: {
+          created_at?: string;
+          due_at?: string;
+          id?: string;
+          published_at?: string | null;
+          title?: string;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activities_unit_id_fkey";
+            columns: ["unit_id"];
+            isOneToOne: false;
+            referencedRelation: "units";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      activity_answers: {
+        Row: {
+          answer: Json;
+          explanation: string | null;
+          question_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer: Json;
+          explanation?: string | null;
+          question_id: string;
+        };
+        Update: {
+          answer?: Json;
+          explanation?: string | null;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_answers_question_id_fkey";
+            columns: ["question_id"];
+            isOneToOne: true;
+            referencedRelation: "activity_questions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      activity_attempts: {
+        Row: {
+          activity_id: string;
+          answers: Json;
+          results: Json;
+          score: number;
+          student_id: string;
+          submitted_at: string;
+          total: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id: string;
+          answers: Json;
+          results: Json;
+          score: number;
+          student_id: string;
+          submitted_at?: string;
+          total: number;
+        };
+        Update: {
+          activity_id?: string;
+          answers?: Json;
+          results?: Json;
+          score?: number;
+          student_id?: string;
+          submitted_at?: string;
+          total?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_attempts_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activity_attempts_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      activity_passages: {
+        Row: {
+          activity_id: string;
+          body: string;
+          id: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id: string;
+          body: string;
+          id?: string;
+          title: string;
+        };
+        Update: {
+          activity_id?: string;
+          body?: string;
+          id?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_passages_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      activity_questions: {
+        Row: {
+          activity_id: string;
+          content: Json;
+          id: string;
+          kind: Database["public"]["Enums"]["question_kind"];
+          passage_id: string | null;
+          position: number;
+          prompt: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id: string;
+          content?: Json;
+          id?: string;
+          kind: Database["public"]["Enums"]["question_kind"];
+          passage_id?: string | null;
+          position: number;
+          prompt: string;
+        };
+        Update: {
+          activity_id?: string;
+          content?: Json;
+          id?: string;
+          kind?: Database["public"]["Enums"]["question_kind"];
+          passage_id?: string | null;
+          position?: number;
+          prompt?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_questions_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activity_questions_passage_id_fkey";
+            columns: ["passage_id"];
+            isOneToOne: false;
+            referencedRelation: "activity_passages";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       assignments: {
         Row: {
           created_at: string;
@@ -645,6 +830,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      add_activity_questions: {
+        Args: { items: Json; passage: Json; target_activity: string };
+        Returns: number;
+      };
       add_ai_questions: {
         Args: {
           items: Json;
@@ -672,7 +861,23 @@ export type Database = {
         };
         Returns: boolean;
       };
+      can_see_activity: { Args: { target_activity: string }; Returns: boolean };
       join_course: { Args: { code: string }; Returns: string };
+      save_activity_question: {
+        Args: {
+          new_answer: Json;
+          new_content: Json;
+          new_explanation: string;
+          new_prompt: string;
+          target: string;
+        };
+        Returns: undefined;
+      };
+      submit_activity: {
+        Args: { given: Json; target_activity: string };
+        Returns: undefined;
+      };
+      teaches_activity: { Args: { target_activity: string }; Returns: boolean };
       review_question: {
         Args: {
           new_answer: Json;

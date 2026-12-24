@@ -21,16 +21,3 @@ export async function getCurrentProfile(): Promise<Profile> {
 
   return { id: profile.id, fullName: profile.full_name, role: profile.role as Role };
 }
-
-/** ¿Quien inició sesión puede aprobar preguntas del banco? */
-export async function isReviewer() {
-  const supabase = await createClient();
-  const { data } = await supabase.rpc("is_reviewer");
-  return data === true;
-}
-
-/** Deja pasar solo a revisores; al resto lo manda a su inicio. */
-export async function requireReviewer() {
-  await getCurrentProfile();
-  if (!(await isReviewer())) redirect("/inicio");
-}

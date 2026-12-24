@@ -1,7 +1,6 @@
 import type { Json, Enums } from "@/lib/supabase/database.types";
 
 export type QuestionKind = Enums<"question_kind">;
-export type QuestionStatus = Enums<"question_status">;
 
 export const QUESTION_KINDS: Record<QuestionKind, string> = {
   choice: "Elegir la respuesta",
@@ -13,19 +12,9 @@ export function isQuestionKind(value: string): value is QuestionKind {
   return Object.hasOwn(QUESTION_KINDS, value);
 }
 
-export const QUESTION_STATUSES: Record<QuestionStatus, { label: string; plural: string }> = {
-  draft: { label: "Borrador", plural: "Por revisar" },
-  approved: { label: "Aprobada", plural: "Aprobadas" },
-  discarded: { label: "Descartada", plural: "Descartadas" },
-};
-
-export function isQuestionStatus(value: unknown): value is QuestionStatus {
-  return typeof value === "string" && value in QUESTION_STATUSES;
-}
-
 export const DIFFICULTIES = ["Fácil", "Media", "Difícil"] as const;
 
-/** Lo que edita quien revisa. En "match", cada pareja va en su orden correcto. */
+/** Lo que edita el profesor. En "match", cada pareja va en su orden correcto. */
 export type QuestionDraft = {
   options: string[];
   correct: number;
@@ -84,4 +73,38 @@ export function fromDraft(
     return { error: "Hay elementos repetidos en las parejas." };
   }
   return { content: { left, right }, answer: { pairs: pairs.map((p) => right.indexOf(p.right)) } };
+}
+
+/** Elementos que se ven en una pregunta: opciones, o los dos lados de las parejas. */
+export function questionItems(content: Json) {
+  return {
+    options: strings(field(content, "options")),
+    left: strings(field(content, "left")),
+    right: strings(field(content, "right")),
+  };
+}
+
+function matchText(content: Json, positions: string[]) {
+  const { left, right } = questionItems(content);
+  return left.map((item, i) => `${item} → ${right[Number(positions[i])] ?? "sin responder"}`).join(" · ");
+}
+
+/** La respuesta correcta, para leerla. */
+export function correctText(kind: QuestionKind, content: Json, answer: Json): string {
+  if (kind === "choice") return questionItems(content).options[Number(field(answer, "correct"))] ?? "";
+  if (kind === "fill") return strings(field(answer, "accepted")).join(" o ");
+  return matchText(content, strings(field(answer, "pairs")));
+}
+
+/** Lo que respondió un alumno, para leerlo. */
+export function givenText(kind: QuestionKind, content: Json, given: Json | undefined): string {
+  if (given === undefined || given === null) return "Sin responder";
+  if (kind === "choice") return questionItems(content).options[Number(given)] ?? "Sin responder";
+  if (kind === "fill") return String(given) || "Sin responder";
+  return matchText(content, strings(given));
+}
+
+/** Lee un valor de un objeto guardado por id de pregunta (respuestas o resultados). */
+export function byQuestion(json: Json, questionId: string): Json | undefined {
+  return field(json, questionId);
 }
